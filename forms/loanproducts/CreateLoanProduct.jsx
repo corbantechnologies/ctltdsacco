@@ -69,7 +69,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
           {({ values, setFieldValue }) => (
             <Form className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="name" className="text-black">
+                <Label htmlFor="name">
                   Name
                 </Label>
                 <Field
@@ -78,12 +78,12 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                   name="name"
                   type="text"
                   required
-                  className="border-black "
+                  className="border-stone-300 "
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="interest_method" className="text-black">
+                <Label htmlFor="interest_method">
                   Interest Method
                 </Label>
                 <Select
@@ -91,7 +91,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                   onValueChange={(value) => setFieldValue("interest_method", value)}
                   required
                 >
-                  <SelectTrigger className="border-black w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select Interest Method" />
                   </SelectTrigger>
                   <SelectContent>
@@ -103,7 +103,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="interest_rate" className="text-black">
+                <Label htmlFor="interest_rate">
                   Interest Rate (%)
                 </Label>
                 <Field
@@ -111,14 +111,14 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                   type="number"
                   id="interest_rate"
                   name="interest_rate"
-                  className="border-black "
+                  className="border-stone-300 "
                   required
                 />
               </div>
 
               {/* Processing Fee Type Toggle */}
               <div className="space-y-2">
-                <Label htmlFor="processing_fee_type" className="text-black">
+                <Label htmlFor="processing_fee_type">
                   Processing Fee Type
                 </Label>
                 <Select
@@ -131,7 +131,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                     setFieldValue("processing_fee_fixed_amount", 0);
                   }}
                 >
-                  <SelectTrigger className={`border-black w-full ${values.is_onboarding_only ? "opacity-60 cursor-not-allowed bg-gray-50" : ""}`}>
+                  <SelectTrigger className={`border-stone-300 w-full ${values.is_onboarding_only ? "opacity-60 cursor-not-allowed bg-stone-50" : ""}`}>
                     <SelectValue placeholder="Select Fee Type" />
                   </SelectTrigger>
                   <SelectContent>
@@ -147,7 +147,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
               {/* Conditional Processing Fee Input */}
               {values.processing_fee_type === "Percentage" ? (
                 <div className="space-y-2">
-                  <Label htmlFor="processing_fee" className="text-black">
+                  <Label htmlFor="processing_fee">
                     Processing Fee (%)
                   </Label>
                   <Field
@@ -155,13 +155,13 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                     type="number"
                     id="processing_fee"
                     name="processing_fee"
-                    className="border-black"
+                    className="border-stone-300"
                     required
                   />
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <Label htmlFor="processing_fee_fixed_amount" className="text-black">
+                  <Label htmlFor="processing_fee_fixed_amount">
                     Processing Fee Amount (KES)
                   </Label>
                   <Field
@@ -169,7 +169,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                     type="number"
                     id="processing_fee_fixed_amount"
                     name="processing_fee_fixed_amount"
-                    className="border-black"
+                    className="border-stone-300"
                     required
                   />
                 </div>
@@ -193,7 +193,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                   className="h-4 w-4 accent-amber-600"
                 />
                 <div>
-                  <Label htmlFor="is_onboarding_only" className="text-amber-800 font-semibold cursor-pointer text-sm">
+                  <Label htmlFor="is_onboarding_only" className="text-amber-800 cursor-pointer text-sm">
                     Onboarding Only Product
                   </Label>
                   <p className="text-xs text-amber-600 mt-0.5">Members cannot apply for new loans using this product. Use for legacy loan onboarding.</p>
@@ -202,7 +202,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
 
               {/* GL Principal Account (Asset) */}
               <div className="space-y-2">
-                <Label htmlFor="gl_principal_asset" className="text-black">
+                <Label htmlFor="gl_principal_asset">
                   Principal GL Account (Asset)
                 </Label>
                 <Select
@@ -210,7 +210,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                   onValueChange={(value) => setFieldValue("gl_principal_asset", value)}
                   disabled={isLoadingGL}
                 >
-                  <SelectTrigger className="border-black w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue
                       placeholder={
                         isLoadingGL ? "Loading..." : "Select Principal Account"
@@ -229,7 +229,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
 
               {/* GL Interest Account (Revenue) */}
               <div className="space-y-2">
-                <Label htmlFor="gl_interest_revenue" className="text-black">
+                <Label htmlFor="gl_interest_revenue">
                   Interest GL Account (Revenue)
                 </Label>
                 <Select
@@ -237,7 +237,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                   onValueChange={(value) => setFieldValue("gl_interest_revenue", value)}
                   disabled={isLoadingGL}
                 >
-                  <SelectTrigger className="border-black w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue
                       placeholder={
                         isLoadingGL ? "Loading..." : "Select Interest Account"
@@ -256,7 +256,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
 
               {/* GL Penalty Account (Revenue) */}
               <div className="space-y-2">
-                <Label htmlFor="gl_penalty_revenue" className="text-black">
+                <Label htmlFor="gl_penalty_revenue">
                   Penalty GL Account (Revenue)
                 </Label>
                 <Select
@@ -264,7 +264,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                   onValueChange={(value) => setFieldValue("gl_penalty_revenue", value)}
                   disabled={isLoadingGL}
                 >
-                  <SelectTrigger className="border-black w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue
                       placeholder={
                         isLoadingGL ? "Loading..." : "Select Penalty Account"
@@ -283,7 +283,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
 
               {/* GL Processing Fee Account (Revenue) */}
               <div className="space-y-2">
-                <Label htmlFor="gl_processing_fee_revenue" className="text-black">
+                <Label htmlFor="gl_processing_fee_revenue">
                   Processing Fee GL Account (Revenue)
                 </Label>
                 <Select
@@ -291,7 +291,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                   onValueChange={(value) => setFieldValue("gl_processing_fee_revenue", value)}
                   disabled={isLoadingGL}
                 >
-                  <SelectTrigger className="border-black w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue
                       placeholder={
                         isLoadingGL ? "Loading..." : "Select Processing Fee Account"
@@ -313,13 +313,11 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                   type="button"
                   variant="outline"
                   onClick={onClose}
-                  className="border-black text-black hover:bg-gray-100"
                 >
                   Cancel
                 </Button>
-                <Button
+                <Button variant="outline"
                   type="submit"
-                  className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white"
                   disabled={loading || isLoadingGL}
                 >
                   {loading ? "Creating..." : "Create"}

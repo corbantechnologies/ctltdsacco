@@ -77,7 +77,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
             <div className="flex items-center justify-between">
                 <div>
                     <h2 className="text-xl font-semibold text-[var(--accent)]">Batch Setup Loan Products</h2>
-                    <p className="text-sm text-gray-500">Define interest methods, rates, and automated accounting for new loan types.</p>
+                    <p className="text-sm text-stone-500">Define interest methods, rates, and automated accounting for new loan types.</p>
                 </div>
                 <Button
                     type="button"
@@ -94,10 +94,10 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                     {products.map((product, index) => (
                         <div
                             key={index}
-                            className="p-6 border border-slate-200 rounded bg-white shadow-sm hover:shadow-md transition-all relative group border-t-8 border-t-[var(--accent)]"
+                            className="p-6 border border-stone-200 rounded bg-white shadow-sm hover:shadow-sm transition-all relative group border-t-8 border-t-[var(--accent)]"
                         >
-                            <div className="flex justify-between items-center mb-6 border-b border-slate-50 pb-4">
-                                <span className="text-[11px] font-semibold px-3 py-1 bg-slate-100 rounded text-slate-500 uppercase tracking-widest border border-slate-200">
+                            <div className="flex justify-between items-center mb-6 border-b border-stone-50 pb-4">
+                                <span className="text-[11px] font-semibold px-3 py-1 bg-stone-100 rounded text-stone-500 uppercase tracking-widest border border-stone-200">
                                     Loan Scheme #{index + 1}
                                 </span>
                                 {products.length > 1 && (
@@ -105,7 +105,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                         type="button"
                                         onClick={() => removeProduct(index)}
                                         variant="ghost"
-                                        className="text-rose-400 hover:text-rose-600 p-2 h-auto opacity-0 group-hover:opacity-100 transition-opacity bg-rose-50/50 rounded"
+                                        className="text-rose-400 hover:text-rose-600 p-2 h-auto opacity-0 group-hover:opacity-100 transition-opacity bg-rose-50/50"
                                     >
                                         <Trash2 className="w-4 h-4" />
                                     </Button>
@@ -115,21 +115,21 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-4">
                                 {/* Basic Info */}
                                 <div className="md:col-span-4 space-y-1.5">
-                                    <Label className="text-[10px] font-semibold uppercase text-slate-400 tracking-tighter">Product Name</Label>
+                                    <Label className="text-[10px] uppercase text-stone-400 tracking-tighter">Product Name</Label>
                                     <Input
                                         placeholder="e.g. Emergency Loan"
                                         value={product.name}
                                         onChange={(e) => handleInputChange(index, "name", e.target.value)}
-                                        className="h-10 text-sm font-semibold border-slate-200 focus:border-[var(--accent)]"
+                                        className="text-sm font-semibold"
                                     />
                                 </div>
 
                                 <div className="md:col-span-3 space-y-1.5">
-                                    <Label className="text-[10px] font-semibold uppercase text-slate-400 tracking-tighter">Interest Method</Label>
+                                    <Label className="text-[10px] uppercase text-stone-400 tracking-tighter">Interest Method</Label>
                                     <select
                                         value={product.interest_method}
                                         onChange={(e) => handleInputChange(index, "interest_method", e.target.value)}
-                                        className="w-full border border-slate-200 rounded px-3 py-1.5 text-sm transition-colors bg-white h-10 focus:outline-none focus:ring-1 focus:ring-[var(--accent)] font-medium"
+                                        className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                     >
                                         <option value="Flat">Flat-rate</option>
                                         <option value="Reducing">Reducing Balance</option>
@@ -137,37 +137,37 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                 </div>
 
                                 <div className="md:col-span-2 space-y-1.5">
-                                    <Label className="text-[10px] font-semibold uppercase text-slate-400 tracking-tighter">Interest (%)</Label>
+                                    <Label className="text-[10px] uppercase text-stone-400 tracking-tighter">Interest (%)</Label>
                                     <Input
                                         type="number"
                                         value={product.interest_rate}
                                         onChange={(e) => handleInputChange(index, "interest_rate", e.target.value)}
-                                        className="h-10 text-sm font-semibold border-slate-200 focus:border-[var(--accent)] text-emerald-600"
+                                        className="text-sm font-semibold text-emerald-600"
                                     />
                                 </div>
 
                                 <div className="md:col-span-3 space-y-1.5">
-                                    <Label className="text-[10px] font-semibold uppercase text-slate-400 tracking-tighter">Processing Fee (%)</Label>
+                                    <Label className="text-[10px] uppercase text-stone-400 tracking-tighter">Processing Fee (%)</Label>
                                     <Input
                                         type="number"
                                         value={product.processing_fee}
                                         onChange={(e) => handleInputChange(index, "processing_fee", e.target.value)}
-                                        className="h-10 text-sm font-semibold border-slate-200 focus:border-[var(--accent)] text-amber-600"
+                                        className="text-sm font-semibold text-amber-600"
                                     />
                                 </div>
 
                                 {/* Accounting Links */}
                                 <div className="md:col-span-12 pt-2">
-                                    <div className="h-px bg-slate-100 mb-4" />
-                                    <h4 className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-4">Accounting Configuration (GL Links)</h4>
+                                    <div className="h-px bg-stone-100 mb-4" />
+                                    <h4 className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest mb-4">Accounting Configuration (GL Links)</h4>
                                 </div>
 
                                 <div className="md:col-span-3 space-y-1.5">
-                                    <Label className="text-[10px] font-semibold text-slate-500 italic">Principal Asset GL</Label>
+                                    <Label className="text-[10px] text-stone-500 italic">Principal Asset GL</Label>
                                     <select
                                         value={product.gl_principal_asset}
                                         onChange={(e) => handleInputChange(index, "gl_principal_asset", e.target.value)}
-                                        className="w-full border border-slate-100 rounded px-3 py-1.5 text-[11px] transition-colors bg-slate-50 h-9 focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                                        className="w-full h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                         disabled={isLoadingGL}
                                     >
                                         <option value="">-- Select GL --</option>
@@ -178,11 +178,11 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                 </div>
 
                                 <div className="md:col-span-3 space-y-1.5">
-                                    <Label className="text-[10px] font-semibold text-slate-500 italic">Interest Revenue GL</Label>
+                                    <Label className="text-[10px] text-stone-500 italic">Interest Revenue GL</Label>
                                     <select
                                         value={product.gl_interest_revenue}
                                         onChange={(e) => handleInputChange(index, "gl_interest_revenue", e.target.value)}
-                                        className="w-full border border-slate-100 rounded px-3 py-1.5 text-[11px] transition-colors bg-slate-50 h-9 focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                                        className="w-full h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                         disabled={isLoadingGL}
                                     >
                                         <option value="">-- Select GL --</option>
@@ -193,11 +193,11 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                 </div>
 
                                 <div className="md:col-span-3 space-y-1.5">
-                                    <Label className="text-[10px] font-semibold text-slate-500 italic">Penalty Revenue GL</Label>
+                                    <Label className="text-[10px] text-stone-500 italic">Penalty Revenue GL</Label>
                                     <select
                                         value={product.gl_penalty_revenue}
                                         onChange={(e) => handleInputChange(index, "gl_penalty_revenue", e.target.value)}
-                                        className="w-full border border-slate-100 rounded px-3 py-1.5 text-[11px] transition-colors bg-slate-50 h-9 focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                                        className="w-full h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                         disabled={isLoadingGL}
                                     >
                                         <option value="">-- Select GL --</option>
@@ -208,11 +208,11 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                 </div>
 
                                 <div className="md:col-span-3 space-y-1.5">
-                                    <Label className="text-[10px] font-semibold text-slate-500 italic">Processing Fee GL</Label>
+                                    <Label className="text-[10px] text-stone-500 italic">Processing Fee GL</Label>
                                     <select
                                         value={product.gl_processing_fee_revenue}
                                         onChange={(e) => handleInputChange(index, "gl_processing_fee_revenue", e.target.value)}
-                                        className="w-full border border-slate-100 rounded px-3 py-1.5 text-[11px] transition-colors bg-slate-50 h-9 focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                                        className="w-full h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                         disabled={isLoadingGL}
                                     >
                                         <option value="">-- Select GL --</option>
@@ -230,7 +230,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                             type="button"
                             variant="outline"
                             onClick={addProduct}
-                            className="w-full border-dashed border-2 border-slate-200 text-slate-400 hover:text-[var(--accent)] hover:border-[var(--accent)] hover:bg-slate-50 flex items-center justify-center gap-2 py-6 text-sm font-semibold transition-all rounded-[1.5rem]"
+                            className="w-full border-dashed border-2 text-stone-400 hover:text-[var(--accent)] hover:border-[var(--accent)] flex items-center justify-center gap-2 text-sm rounded-[1.5rem]"
                         >
                             <Plus className="w-5 h-5" /> Add Another Loan Scheme
                         </Button>
@@ -238,9 +238,9 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                 </div>
 
                 <div className="flex justify-end pt-4">
-                    <Button
+                    <Button variant="outline"
                         type="submit"
-                        className="bg-[var(--accent)] hover:bg-slate-800 text-white px-5 flex items-center gap-2 font-semibold rounded shadow-xl shadow-slate-200 text-lg"
+                        className="hover:bg-stone-800 flex items-center gap-2 shadow-stone-200"
                         disabled={loading || isLoadingGL}
                     >
                         {loading ? "Registering Batch..." : <><Save className="w-5 h-5 mr-1" /> Commit Schemes</>}

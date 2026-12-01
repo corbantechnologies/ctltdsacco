@@ -33,23 +33,23 @@ const NavItem = ({ link, setIsMenuOpen }) => {
       <div className="flex flex-col">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center justify-between w-full px-4 py-3 text-[14px] font-medium hover:bg-slate-50 rounded-lg transition-colors text-left group"
+          className="flex items-center justify-between w-full px-4 py-3 text-[14px] font-medium hover:bg-stone-50 rounded-lg transition-colors text-left group"
         >
           <span className="group-hover:text-[var(--accent)]">{link.label}</span>
           {isOpen ? (
-            <ChevronDown className="w-4 h-4 text-slate-400" />
+            <ChevronDown className="w-4 h-4 text-stone-400" />
           ) : (
-            <ChevronRight className="w-4 h-4 text-slate-400" />
+            <ChevronRight className="w-4 h-4 text-stone-400" />
           )}
         </button>
 
         {isOpen && (
-          <div className="ml-6 mt-1 mb-3 flex flex-col border-l border-slate-100 pl-4 space-y-1">
+          <div className="ml-6 mt-1 mb-3 flex flex-col border-l border-stone-100 pl-4 space-y-1">
             {link.children.map((child) => (
               <Link
                 key={child.href}
                 href={child.href}
-                className="px-4 py-2 text-[13px] text-slate-600 hover:text-[var(--accent)] hover:bg-slate-50 rounded transition-colors"
+                className="px-4 py-2 text-[13px] text-stone-600 hover:text-[var(--accent)] hover:bg-stone-50 rounded transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {child.label}
@@ -64,7 +64,7 @@ const NavItem = ({ link, setIsMenuOpen }) => {
   return (
     <Link
       href={link.href}
-      className="block px-4 py-3 text-[14px] font-medium hover:bg-slate-50 hover:text-[var(--accent)] rounded-lg transition-colors"
+      className="block px-4 py-3 text-[14px] font-medium hover:bg-stone-50 hover:text-[var(--accent)] rounded-lg transition-colors"
       onClick={() => setIsMenuOpen(false)}
     >
       {link.label}
@@ -78,10 +78,10 @@ export default function SuperuserNavbar() {
   return (
     <>
       {/* Top Navbar */}
-      <header className="bg-slate-900 text-white z-50 shadow">
+      <header className="bg-stone-900 text-white z-50 shadow-sm">
         <div className="mx-auto px-6 py-4 flex justify-between items-center">
           <Link href="/superuser/dashboard" className="flex items-center gap-2">
-            <span className="text-xl md:text-2xl font-bold tracking-tight">
+            <span className="text-xl md:text-2xl font-semibold tracking-tight">
               {SACCO_CONFIG.name}
               <span className="text-[10px] font-normal uppercase tracking-[2px] opacity-75 ml-1.5 text-red-400">SUPERUSER</span>
             </span>

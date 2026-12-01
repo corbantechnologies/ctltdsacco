@@ -28,7 +28,7 @@ function CreateMember({ closeModal, openModal }) {
     <Dialog open={openModal} onOpenChange={closeModal}>
       <DialogContent className="w-full h-auto sm:h-auto p-4 sm:p-6 bg-white overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold ">
+          <DialogTitle className="text-2xl font-semibold ">
             Create New Member
           </DialogTitle>
         </DialogHeader>
@@ -69,7 +69,7 @@ function CreateMember({ closeModal, openModal }) {
                 <div className="space-y-2">
                   <Label
                     htmlFor="member_no"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Member No (Optional)
                   </Label>
@@ -79,14 +79,14 @@ function CreateMember({ closeModal, openModal }) {
                     name="member_no"
                     id="member_no"
                     placeholder="e.g. SCS-001"
-                    className="border-black   rounded text-base py-2"
+                    className="border-stone-300   rounded text-base py-2"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <Label
                     htmlFor="first_name"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     First Name
                   </Label>
@@ -96,14 +96,14 @@ function CreateMember({ closeModal, openModal }) {
                     name="first_name"
                     id="first_name"
                     placeholder="John"
-                    className="border-black   rounded text-base py-2"
+                    className="border-stone-300   rounded text-base py-2"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <Label
                     htmlFor="last_name"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Last Name
                   </Label>
@@ -113,14 +113,14 @@ function CreateMember({ closeModal, openModal }) {
                     name="last_name"
                     id="last_name"
                     placeholder="Doe"
-                    className="border-black   rounded text-base py-2"
+                    className="border-stone-300   rounded text-base py-2"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <Label
                     htmlFor="gender"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Gender
                   </Label>
@@ -128,7 +128,7 @@ function CreateMember({ closeModal, openModal }) {
                     as="select"
                     name="gender"
                     id="gender"
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2   transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2   transition-colors"
                   >
                     <option value="">Select Gender</option>
                     <option value="Male">Male</option>
@@ -139,7 +139,7 @@ function CreateMember({ closeModal, openModal }) {
                 <div className="space-y-2">
                   <Label
                     htmlFor="employer"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Employer
                   </Label>
@@ -149,7 +149,7 @@ function CreateMember({ closeModal, openModal }) {
                     name="employer"
                     id="employer"
                     placeholder="Enter employer name"
-                    className="border-black rounded text-base py-2"
+                    className="border-stone-300 rounded text-base py-2"
                   />
                 </div>
 
@@ -157,7 +157,7 @@ function CreateMember({ closeModal, openModal }) {
                   <div className="space-y-2">
                     <Label
                       htmlFor="payroll_no"
-                      className="text-base text-black font-medium"
+                      className="font-medium"
                     >
                       Payroll Number
                     </Label>
@@ -167,7 +167,7 @@ function CreateMember({ closeModal, openModal }) {
                       name="payroll_no"
                       id="payroll_no"
                       placeholder="e.g. 12345"
-                      className="border-black rounded text-base py-2"
+                      className="border-stone-300 rounded text-base py-2"
                     />
                   </div>
                 )}
@@ -175,7 +175,7 @@ function CreateMember({ closeModal, openModal }) {
                 <div className="space-y-2">
                   <Label
                     htmlFor="phone"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Phone
                   </Label>
@@ -185,14 +185,14 @@ function CreateMember({ closeModal, openModal }) {
                     name="phone"
                     id="phone"
                     placeholder="254700000000"
-                    className="border-black   rounded text-base py-2"
+                    className="border-stone-300   rounded text-base py-2"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <Label
                     htmlFor="email"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Email
                   </Label>
@@ -202,7 +202,7 @@ function CreateMember({ closeModal, openModal }) {
                     name="email"
                     id="email"
                     placeholder="jdoe@example.com"
-                    className="border-black   rounded text-base py-2"
+                    className="border-stone-300   rounded text-base py-2"
                   />
                 </div>
                 <DynamicAttributeFields values={values} setFieldValue={setFieldValue} />
@@ -212,13 +212,13 @@ function CreateMember({ closeModal, openModal }) {
                   type="button"
                   variant="outline"
                   onClick={closeModal}
-                  className="border-black text-black hover:bg-gray-100 text-base py-2 px-4 w-full sm:w-auto"
+                  className="w-full sm:w-auto"
                 >
                   Cancel
                 </Button>
-                <Button
+                <Button variant="outline"
                   type="submit"
-                  className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-base py-2 px-4 w-full sm:w-auto"
+                  className="w-full sm:w-auto"
                   disabled={loading}
                 >
                   {loading ? "Creating..." : "Create Member"}

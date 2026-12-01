@@ -202,7 +202,7 @@ function SavingsDepositsTable({ deposits }) {
             <div className="space-y-2">
               <Label
                 htmlFor="searchDepositor"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 Search Depositor / Ref
               </Label>
@@ -215,13 +215,13 @@ function SavingsDepositsTable({ deposits }) {
                   setSearchInput(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               />
             </div>
             <div className="space-y-2">
               <Label
                 htmlFor="specificDate"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 Specific Date
               </Label>
@@ -236,13 +236,13 @@ function SavingsDepositsTable({ deposits }) {
                   setMonth("");
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               />
             </div>
             <div className="space-y-2">
               <Label
                 htmlFor="startDate"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 Start Date
               </Label>
@@ -256,13 +256,13 @@ function SavingsDepositsTable({ deposits }) {
                   setMonth("");
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               />
             </div>
             <div className="space-y-2">
               <Label
                 htmlFor="endDate"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 End Date
               </Label>
@@ -276,13 +276,13 @@ function SavingsDepositsTable({ deposits }) {
                   setMonth("");
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               />
             </div>
             <div className="space-y-2">
               <Label
                 htmlFor="month"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 Month
               </Label>
@@ -297,13 +297,13 @@ function SavingsDepositsTable({ deposits }) {
                   setEndDate("");
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               />
             </div>
             <div className="space-y-2">
               <Label
                 htmlFor="depositType"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 Deposit Type
               </Label>
@@ -314,7 +314,7 @@ function SavingsDepositsTable({ deposits }) {
                   setDepositType(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               >
                 <option value="">All Types</option>
                 <option value="Opening Balance">Opening Balance</option>
@@ -328,7 +328,7 @@ function SavingsDepositsTable({ deposits }) {
             <div className="space-y-2">
               <Label
                 htmlFor="paymentMethod"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 Payment Method
               </Label>
@@ -339,7 +339,7 @@ function SavingsDepositsTable({ deposits }) {
                   setPaymentMethod(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               >
                 <option value="">All Methods</option>
                 <option value="Cash">Cash</option>
@@ -353,7 +353,7 @@ function SavingsDepositsTable({ deposits }) {
             <div className="flex items-end">
               <Button
                 onClick={resetFilters}
-                className="w-full bg-gray-200 text-gray-700 hover:bg-gray-300 h-10 text-sm font-medium"
+                className="w-full bg-stone-200 hover:bg-stone-300 text-sm"
               >
                 Reset Filters
               </Button>
@@ -364,8 +364,8 @@ function SavingsDepositsTable({ deposits }) {
 
       {/* Empty State */}
       {(!filteredDeposits || filteredDeposits.length === 0) && (
-        <div className="p-12 text-center text-muted-foreground bg-white rounded border border-slate-100 shadow-sm flex flex-col items-center justify-center gap-2">
-          <Edit className="w-12 h-12 text-slate-200" />
+        <div className="p-12 text-center text-muted-foreground bg-white rounded border border-stone-100 shadow-sm flex flex-col items-center justify-center gap-2">
+          <Edit className="w-12 h-12 text-stone-200" />
           No deposits found. Try adjusting your filters.
         </div>
       )}
@@ -376,21 +376,21 @@ function SavingsDepositsTable({ deposits }) {
           <Table>
             <TableHeader className="bg-[var(--accent)] hover:bg-[var(--accent)]">
               <TableRow>
-                <TableHead className="text-white font-semibold">Date</TableHead>
-                <TableHead className="text-white font-semibold">
+                <TableHead className="text-white">Date</TableHead>
+                <TableHead className="text-white">
                   Amount
                 </TableHead>
-                <TableHead className="text-white font-semibold">
+                <TableHead className="text-white">
                   Deposited By
                 </TableHead>
-                <TableHead className="text-white font-semibold">
+                <TableHead className="text-white">
                   Payment Method
                 </TableHead>
-                <TableHead className="text-white font-semibold">
+                <TableHead className="text-white">
                   Status
                 </TableHead>
                 {isAdmin && (
-                  <TableHead className="text-white font-semibold text-right">
+                  <TableHead className="text-white text-right">
                     Actions
                   </TableHead>
                 )}
@@ -398,17 +398,17 @@ function SavingsDepositsTable({ deposits }) {
             </TableHeader>
             <TableBody>
               {paginatedDeposits?.map((deposit) => (
-                <TableRow key={deposit.reference} className="border-b hover:bg-gray-50 transition-colors">
-                  <TableCell className="text-sm text-gray-700">
+                <TableRow key={deposit.reference} className="border-b hover:bg-stone-50 transition-colors">
+                  <TableCell className="text-sm text-stone-700">
                     {formatDate(deposit.transaction_date || deposit.created_at)}
                   </TableCell>
-                  <TableCell className="text-sm text-gray-700">
+                  <TableCell className="text-sm text-stone-700">
                     KES {parseFloat(deposit.amount).toFixed(2)}
                   </TableCell>
-                  <TableCell className="text-sm text-gray-700">
+                  <TableCell className="text-sm text-stone-700">
                     {deposit.deposited_by}
                   </TableCell>
-                  <TableCell className="text-sm text-gray-700">
+                  <TableCell className="text-sm text-stone-700">
                     {deposit.payment_method}
                   </TableCell>
                   <TableCell className="text-sm">
@@ -427,7 +427,7 @@ function SavingsDepositsTable({ deposits }) {
                         variant="ghost" 
                         size="sm" 
                         onClick={() => handleEditClick(deposit)}
-                        className="text-primary hover:text-primary/80 hover:bg-primary/10"
+                        className="text-primary hover:text-primary/80"
                       >
                         <Edit className="h-4 w-4 mr-2" />
                         Edit Date
@@ -444,7 +444,7 @@ function SavingsDepositsTable({ deposits }) {
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex items-center justify-between p-4 border-t bg-white border rounded-b mt-4">
-          <div className="text-xs font-semibold text-slate-500 uppercase tracking-widest">
+          <div className="text-xs font-semibold text-stone-500 uppercase tracking-widest">
             Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
             {Math.min(currentPage * itemsPerPage, totalItems)} of {totalItems}{" "}
             entries
@@ -453,11 +453,11 @@ function SavingsDepositsTable({ deposits }) {
             <Button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
-              className="bg-primary hover:bg-[var(--accent-hover)] text-white text-xs font-semibold uppercase tracking-wider h-8 disabled:opacity-50"
+              className="hover:bg-[var(--accent-hover)] text-xs h-8 disabled:opacity-50"
             >
               Previous
             </Button>
-            {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-slate-400 text-xs select-none">...</span> : (
+            {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-stone-400 text-xs select-none">...</span> : (
               <Button
                 key={page}
                 onClick={() => handlePageChange(page)}
@@ -473,7 +473,7 @@ function SavingsDepositsTable({ deposits }) {
             <Button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className="bg-primary hover:bg-[var(--accent-hover)] text-white text-xs font-semibold uppercase tracking-wider h-8 disabled:opacity-50"
+              className="hover:bg-[var(--accent-hover)] text-xs h-8 disabled:opacity-50"
             >
               Next
             </Button>
@@ -494,7 +494,7 @@ function SavingsDepositsTable({ deposits }) {
               id="newDate"
               value={newDate}
               onChange={(e) => setNewDate(e.target.value)}
-              className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+              className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
             />
             <p className="text-xs text-muted-foreground mt-2">
               Note: Updating this date will automatically update the General Ledger posting date.
@@ -504,7 +504,7 @@ function SavingsDepositsTable({ deposits }) {
             <Button variant="outline" onClick={() => setIsEditDialogOpen(false)} disabled={updateDepositMutation.isPending}>
               Cancel
             </Button>
-            <Button onClick={handleUpdateDate} disabled={updateDepositMutation.isPending || !newDate} className="bg-primary text-white">
+            <Button onClick={handleUpdateDate} disabled={updateDepositMutation.isPending || !newDate}>
               {updateDepositMutation.isPending ? "Updating..." : "Save Changes"}
             </Button>
           </DialogFooter>

@@ -83,15 +83,15 @@ function BulkUploadCreateExistingLoanPayment({ isOpen, onClose, onBatchSuccess }
                             <Download className="w-6 h-6 text-emerald-600" />
                         </div>
                         <div>
-                            <p className="text-sm font-semibold text-slate-800 uppercase tracking-tighter">Payments Template</p>
-                            <p className="text-[11px] text-slate-500 font-medium tracking-tight">Download the CSV structure for payment migration.</p>
+                            <p className="text-sm font-semibold text-stone-800 uppercase tracking-tighter">Payments Template</p>
+                            <p className="text-[11px] text-stone-500 font-medium tracking-tight">Download the CSV structure for payment migration.</p>
                         </div>
                     </div>
                     <Button
                         variant="outline"
                         size="sm"
                         onClick={handleDownloadTemplate}
-                        className="border-emerald-600 text-emerald-600 hover:bg-emerald-600 hover:text-white font-semibold px-6 h-10 transition-all shadow-sm rounded"
+                        className="border-emerald-600 text-emerald-600 hover:bg-emerald-600 hover:text-white"
                     >
                         Get Template
                     </Button>
@@ -101,7 +101,7 @@ function BulkUploadCreateExistingLoanPayment({ isOpen, onClose, onBatchSuccess }
                     <div
                         className={`border-2 border-dashed rounded p-12 flex flex-col items-center justify-center text-center transition-all cursor-pointer ${file
                             ? "border-emerald-500 bg-emerald-50/20 shadow-inner"
-                            : "border-slate-200 bg-white hover:border-emerald-500 hover:bg-slate-50"
+                            : "border-stone-200 bg-white hover:border-emerald-500 hover:bg-stone-50"
                             }`}
                         onClick={() => !file && fileInputRef.current?.click()}
                     >
@@ -119,7 +119,7 @@ function BulkUploadCreateExistingLoanPayment({ isOpen, onClose, onBatchSuccess }
                                     <FileCheck className="w-10 h-10" />
                                 </div>
                                 <div className="space-y-1">
-                                    <p className="font-semibold text-xl text-slate-900 tracking-tight">{file.name}</p>
+                                    <p className="font-semibold text-xl text-stone-900 tracking-tight">{file.name}</p>
                                     <p className="text-[12px] text-emerald-600 font-semibold uppercase tracking-[0.2em]">
                                         {(file.size / 1024).toFixed(2)} KB • ONBOARDING DATA
                                     </p>
@@ -131,21 +131,21 @@ function BulkUploadCreateExistingLoanPayment({ isOpen, onClose, onBatchSuccess }
                                         e.stopPropagation();
                                         clearFile();
                                     }}
-                                    className="text-red-500 border-red-100 hover:bg-red-50 hover:text-red-600 font-semibold h-9 mt-4 px-6 rounded"
+                                    className="text-red-500 border-red-100 hover:bg-red-50 hover:text-red-600 h-9 mt-4"
                                 >
                                     <X className="w-4 h-4 mr-1" /> Remove
                                 </Button>
                             </div>
                         ) : (
                             <div className="flex flex-col items-center space-y-6">
-                                <div className="p-6 bg-slate-50 rounded text-slate-300 border-2 border-white shadow-md">
+                                <div className="p-6 bg-stone-50 rounded text-stone-300 border-2 border-white shadow-sm">
                                     <FileUp className="w-12 h-12" />
                                 </div>
                                 <div className="space-y-2">
-                                    <p className="font-semibold text-xl text-slate-800 tracking-tight">
+                                    <p className="font-semibold text-xl text-stone-800 tracking-tight">
                                         Upload Payments CSV
                                     </p>
-                                    <p className="text-sm text-slate-400 font-medium">
+                                    <p className="text-sm text-stone-400 font-medium">
                                         Click your CSV file to begin the migration
                                     </p>
                                 </div>
@@ -156,7 +156,7 @@ function BulkUploadCreateExistingLoanPayment({ isOpen, onClose, onBatchSuccess }
                     <div className="flex justify-center pt-2">
                         <Button
                             type="submit"
-                            className="bg-emerald-600 hover:bg-emerald-700 text-white px-24 h-14 rounded font-semibold text-lg shadow-sm transition-all active:scale-95 disabled:opacity-30 flex items-center gap-3 uppercase tracking-tight"
+                            className="bg-emerald-600 hover:bg-emerald-700 text-white active:scale-95 disabled:opacity-30 flex items-center gap-3"
                             disabled={loading || !file}
                         >
                             {loading ? "Processing..." : "Start Import"}

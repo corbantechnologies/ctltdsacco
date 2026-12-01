@@ -96,7 +96,7 @@ export default function LoanApplicationDetail({ params }) {
     toast(
       (t) => (
         <div className="flex flex-col gap-3">
-          <div className="font-medium text-gray-900">
+          <div className="font-medium text-stone-900">
             Submit application for approval?
           </div>
           <div className="flex gap-3 justify-end">
@@ -104,7 +104,7 @@ export default function LoanApplicationDetail({ params }) {
               size="sm"
               variant="outline"
               onClick={() => toast.dismiss(t.id)}
-              className="h-8 border-gray-300"
+              className="h-8"
             >
               Cancel
             </Button>
@@ -194,32 +194,32 @@ export default function LoanApplicationDetail({ params }) {
   }, [application]);
 
 const LoanApplicationDetailSkeleton = () => (
-  <div className="mx-auto p-4 sm:p-6 space-y-6 animate-pulse">
-    <div className="h-4 w-48 bg-slate-200 rounded" />
+  <div className="w-full space-y-6 animate-pulse">
+    <div className="h-4 w-48 bg-stone-200 rounded" />
     <div className="flex justify-between items-center">
       <div className="space-y-2">
-        <div className="h-6 w-64 bg-slate-200 rounded" />
-        <div className="h-4 w-40 bg-slate-200 rounded" />
+        <div className="h-6 w-64 bg-stone-200 rounded" />
+        <div className="h-4 w-40 bg-stone-200 rounded" />
       </div>
-      <div className="h-10 w-32 bg-slate-200 rounded" />
+      <div className="h-10 w-32 bg-stone-200 rounded" />
     </div>
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
       <div className="lg:col-span-3 space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-          <div className="h-24 bg-slate-200 rounded-lg" />
-          <div className="h-24 bg-slate-200 rounded-lg" />
-          <div className="h-24 bg-slate-200 rounded-lg" />
+          <div className="h-24 bg-stone-200 rounded-lg" />
+          <div className="h-24 bg-stone-200 rounded-lg" />
+          <div className="h-24 bg-stone-200 rounded-lg" />
         </div>
-        <div className="h-96 bg-slate-200 rounded-lg" />
+        <div className="h-96 bg-stone-200 rounded-lg" />
       </div>
-      <div className="h-96 bg-slate-200 rounded-lg" />
+      <div className="h-96 bg-stone-200 rounded-lg" />
     </div>
   </div>
 );
 
   if (isPending) {
     return (
-      <div className="min-h-screen bg-gray-50/50">
+      <div className="w-full">
         <LoanApplicationDetailSkeleton />
       </div>
     );
@@ -254,13 +254,13 @@ const LoanApplicationDetailSkeleton = () => (
       case "Ready for Submission":
         return "bg-purple-100 text-purple-700 hover:bg-purple-200 border-purple-200";
       default:
-        return "bg-gray-100 text-gray-700 hover:bg-gray-200 border-gray-200";
+        return "bg-stone-100 text-stone-700 hover:bg-stone-200 border-stone-200";
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50">
-      <div className="mx-auto p-4 sm:p-6 space-y-6">
+    <div className="w-full">
+      <div className="w-full space-y-6">
         {/* Breadcrumb */}
         <Breadcrumb>
           <BreadcrumbList>
@@ -284,7 +284,7 @@ const LoanApplicationDetailSkeleton = () => (
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-xl font-semibold text-gray-900">
+              <h1 className="text-xl font-semibold text-stone-900">
                 {application.product} Application
               </h1>
             </div>
@@ -394,7 +394,7 @@ const LoanApplicationDetailSkeleton = () => (
                   <p className="text-sm text-muted-foreground">
                     Requested Amount
                   </p>
-                  <p className="text-xl font-semibold text-gray-900">
+                  <p className="text-xl font-semibold text-stone-900">
                     {formatCurrency(application.requested_amount)}
                   </p>
                 </div>
@@ -423,12 +423,12 @@ const LoanApplicationDetailSkeleton = () => (
                   </div>
                 </div>
               </CardContent>
-              <CardFooter className="bg-gray-50/50 border-t p-4 flex flex-col gap-2">
+              <CardFooter className="bg-stone-50/50 border-t p-4 flex flex-col gap-2">
                 <div className="w-full flex justify-between items-center text-sm">
                   <span className="text-muted-foreground">
                     Projected Total Interest:
                   </span>
-                  <span className="font-semibold text-gray-900">
+                  <span className="font-semibold text-stone-900">
                     {formatCurrency(application.total_interest)}
                   </span>
                 </div>
@@ -437,7 +437,7 @@ const LoanApplicationDetailSkeleton = () => (
                   <span className="text-muted-foreground">
                     Processing Fee:
                   </span>
-                  <span className="font-semibold text-gray-900">
+                  <span className="font-semibold text-stone-900">
                     {formatCurrency(application.processing_fee)}
                   </span>
                 </div>
@@ -460,7 +460,7 @@ const LoanApplicationDetailSkeleton = () => (
                 <div className="overflow-x-auto">
                   <Table>
                     <TableHeader>
-                      <TableRow className="bg-gray-50/50">
+                      <TableRow className="bg-stone-50/50">
                         <TableHead>Due Date</TableHead>
                         <TableHead>Principal</TableHead>
                         <TableHead>{application.product_details?.interest_method === "Flat" ? "Interest (Flat)" : "Interest (Reducing)"}</TableHead>
@@ -490,7 +490,7 @@ const LoanApplicationDetailSkeleton = () => (
                               className={
                                 row.is_paid
                                   ? "bg-green-100 text-green-700 border-green-200"
-                                  : "bg-gray-100 text-gray-700 border-gray-200"
+                                  : "bg-stone-100 text-stone-700 border-stone-200"
                               }
                             >
                               {row.is_paid ? "Paid" : "Not Paid"}
@@ -610,7 +610,7 @@ const LoanApplicationDetailSkeleton = () => (
                             : g.status === "Declined" ||
                               g.status === "Cancelled"
                               ? "bg-red-50 text-red-700 border-red-200"
-                              : "bg-gray-100 text-gray-700"
+                              : "bg-stone-100 text-stone-700"
                             }`}
                         >
                           {g.status}
@@ -630,12 +630,12 @@ const LoanApplicationDetailSkeleton = () => (
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-gray-500" />
+                  <FileText className="h-5 w-5 text-stone-500" />
                   Notes
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-gray-600 italic">
+                <p className="text-sm text-stone-600 italic">
                   {application.amendment_note || "No additional notes."}
                 </p>
               </CardContent>
@@ -648,14 +648,14 @@ const LoanApplicationDetailSkeleton = () => (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
             <div className="bg-white rounded shadow-xl w-full max-w-md">
               <div className="flex items-center justify-between p-6 border-b">
-                <h2 className="text-xl font-semibold text-gray-900">
+                <h2 className="text-xl font-semibold text-stone-900">
                   Update Application
                 </h2>
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={() => setIsUpdateModalOpen(false)}
-                  className="h-8 w-8 rounded"
+                  className="h-8 w-8"
                 >
                   <X className="h-4 w-4" />
                 </Button>

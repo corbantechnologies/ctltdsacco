@@ -55,17 +55,17 @@ export default function MemberHelpCenter() {
     ];
 
     return (
-        <div className="min-h-screen bg-slate-50/50 p-4 sm:p-6 md:p-8 space-y-8 mx-auto">
+        <div className="w-full space-y-8">
             {/* Hero Section */}
             <div className="text-center space-y-4 py-8">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[var(--primary)]/10 text-[var(--primary)] text-xs font-semibold uppercase tracking-wider">
                     <HelpCircle className="w-4 h-4" />
                     Support Center
                 </div>
-                <h1 className="text-xl font-semibold tracking-tight text-slate-900">
+                <h1 className="text-xl font-semibold tracking-tight text-stone-900">
                     How can we help you grow?
                 </h1>
-                <p className="text-slate-600 text-lg max-w-2xl mx-auto">
+                <p className="text-stone-600 text-lg max-w-2xl mx-auto">
                     Everything you need to know about managing your savings and loans with your SACCO.
                 </p>
             </div>
@@ -74,9 +74,9 @@ export default function MemberHelpCenter() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {quickLinks.map((link, idx) => (
                     <Link key={idx} href={link.href} className="block group">
-                        <Card className="hover:border-[var(--primary)] transition-all hover:shadow-md cursor-pointer h-full">
+                        <Card className="hover:border-[var(--primary)] transition-all hover:shadow-sm cursor-pointer h-full">
                             <CardHeader className="space-y-4">
-                                <div className="w-10 h-10 rounded bg-slate-100 flex items-center justify-center text-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-white transition-colors">
+                                <div className="w-10 h-10 rounded bg-stone-100 flex items-center justify-center text-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-white transition-colors">
                                     <link.icon className="w-6 h-6" />
                                 </div>
                                 <div>
@@ -95,7 +95,7 @@ export default function MemberHelpCenter() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* FAQs Section */}
                 <div className="lg:col-span-2 space-y-6">
-                    <h2 className="text-xl font-semibold text-slate-900 flex items-center gap-2">
+                    <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
                         <ShieldCheck className="w-6 h-6 text-[var(--primary)]" />
                         Frequently Asked Questions
                     </h2>
@@ -104,10 +104,10 @@ export default function MemberHelpCenter() {
                             <Accordion type="single" collapsible className="w-full">
                                 {faqs.map((faq, idx) => (
                                     <AccordionItem key={idx} value={`item-${idx}`}>
-                                        <AccordionTrigger className="text-left font-semibold text-slate-800 hover:text-[var(--primary)]">
+                                        <AccordionTrigger className="text-left font-semibold text-stone-800 hover:text-[var(--primary)]">
                                             {faq.q}
                                         </AccordionTrigger>
-                                        <AccordionContent className="text-slate-600 leading-relaxed">
+                                        <AccordionContent className="text-stone-600 leading-relaxed">
                                             {faq.a}
                                         </AccordionContent>
                                     </AccordionItem>
@@ -119,7 +119,7 @@ export default function MemberHelpCenter() {
 
                 {/* Contact Sidebar */}
                 <div className="space-y-6">
-                    <h2 className="text-xl font-semibold text-slate-900 flex items-center gap-2">
+                    <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
                         <MessageCircle className="w-6 h-6 text-[var(--primary)]" />
                         Contact Us
                     </h2>
@@ -146,7 +146,7 @@ export default function MemberHelpCenter() {
                                 </div>
                             </div>
 
-                            <Button asChild className="w-full bg-white text-[var(--primary)] hover:bg-slate-100 font-semibold mt-4">
+                            <Button asChild className="w-full bg-white text-[var(--primary)] mt-4">
                                 <a href={`mailto:${SACCO_CONFIG.supportEmail}`}>Email the office</a>
                             </Button>
                         </CardContent>

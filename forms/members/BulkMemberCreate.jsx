@@ -69,12 +69,12 @@ function BulkMemberCreate({ closeModal, openModal }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 sm:p-6 backdrop-blur-sm transition-opacity">
             <div className="w-full max-w-7xl h-full max-h-[90vh] bg-white rounded shadow-xl flex flex-col overflow-hidden relative isolate">
                 <div className="flex items-center justify-between px-6 py-4 border-b">
-                    <h2 className="text-2xl font-bold text-gray-900">
+                    <h2 className="text-2xl font-semibold text-stone-900">
                         Bulk Create Members (Max 15)
                     </h2>
                     <button
                         onClick={closeModal}
-                        className="text-gray-500 hover:bg-gray-100 hover:text-gray-700 rounded p-2 transition-colors"
+                        className="text-stone-500 hover:bg-stone-100 hover:text-stone-700 rounded p-2 transition-colors"
                     >
                         <X className="w-5 h-5" />
                         <span className="sr-only">Close</span>
@@ -87,10 +87,10 @@ function BulkMemberCreate({ closeModal, openModal }) {
                             {members.map((member, index) => (
                                 <div
                                     key={index}
-                                    className="p-4 border border-gray-200 rounded bg-gray-50 relative"
+                                    className="p-4 border border-stone-200 rounded bg-stone-50 relative"
                                 >
                                     <div className="flex justify-between items-center mb-4">
-                                        <h4 className="font-semibold text-lg text-gray-700">
+                                        <h4 className="font-semibold text-lg text-stone-700">
                                             Member #{index + 1}
                                         </h4>
                                         {members.length > 1 && (
@@ -109,7 +109,7 @@ function BulkMemberCreate({ closeModal, openModal }) {
                                         <div className="space-y-2">
                                             <Label
                                                 htmlFor={`members-${index}-member_no`}
-                                                className="text-base text-black font-medium"
+                                                className="font-medium"
                                             >
                                                 Member No (Optional)
                                             </Label>
@@ -119,14 +119,13 @@ function BulkMemberCreate({ closeModal, openModal }) {
                                                 placeholder="e.g. MBR-001"
                                                 value={member.member_no}
                                                 onChange={(e) => handleInputChange(index, "member_no", e.target.value)}
-                                                className="border-black rounded text-base py-2"
                                             />
                                         </div>
 
                                         <div className="space-y-2">
                                             <Label
                                                 htmlFor={`members-${index}-first_name`}
-                                                className="text-base text-black font-medium"
+                                                className="font-medium"
                                             >
                                                 First Name
                                             </Label>
@@ -136,14 +135,13 @@ function BulkMemberCreate({ closeModal, openModal }) {
                                                 placeholder="John"
                                                 value={member.first_name}
                                                 onChange={(e) => handleInputChange(index, "first_name", e.target.value)}
-                                                className="border-black rounded text-base py-2"
                                             />
                                         </div>
 
                                         <div className="space-y-2">
                                             <Label
                                                 htmlFor={`members-${index}-last_name`}
-                                                className="text-base text-black font-medium"
+                                                className="font-medium"
                                             >
                                                 Last Name
                                             </Label>
@@ -153,14 +151,13 @@ function BulkMemberCreate({ closeModal, openModal }) {
                                                 placeholder="Doe"
                                                 value={member.last_name}
                                                 onChange={(e) => handleInputChange(index, "last_name", e.target.value)}
-                                                className="border-black rounded text-base py-2"
                                             />
                                         </div>
 
                                         <div className="space-y-2">
                                             <Label
                                                 htmlFor={`members-${index}-gender`}
-                                                className="text-base text-black font-medium"
+                                                className="font-medium"
                                             >
                                                 Gender
                                             </Label>
@@ -168,7 +165,7 @@ function BulkMemberCreate({ closeModal, openModal }) {
                                                 id={`members-${index}-gender`}
                                                 value={member.gender}
                                                 onChange={(e) => handleInputChange(index, "gender", e.target.value)}
-                                                className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 transition-colors bg-white h-10"
+                                                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                             >
                                                 <option value="">Select Gender</option>
                                                 <option value="Male">Male</option>
@@ -179,7 +176,7 @@ function BulkMemberCreate({ closeModal, openModal }) {
                                         <div className="space-y-2">
                                             <Label
                                                 htmlFor={`members-${index}-employer`}
-                                                className="text-base text-black font-medium"
+                                                className="font-medium"
                                             >
                                                 Employer
                                             </Label>
@@ -189,7 +186,6 @@ function BulkMemberCreate({ closeModal, openModal }) {
                                                 placeholder="Enter employer name"
                                                 value={member.employer}
                                                 onChange={(e) => handleInputChange(index, "employer", e.target.value)}
-                                                className="border-black rounded text-base py-2"
                                             />
                                         </div>
 
@@ -197,7 +193,7 @@ function BulkMemberCreate({ closeModal, openModal }) {
                                             <div className="space-y-2">
                                                 <Label
                                                     htmlFor={`members-${index}-payroll_no`}
-                                                    className="text-base text-black font-medium"
+                                                    className="font-medium"
                                                 >
                                                     Payroll Number
                                                 </Label>
@@ -207,7 +203,6 @@ function BulkMemberCreate({ closeModal, openModal }) {
                                                     placeholder="e.g. 12345"
                                                     value={member.payroll_no}
                                                     onChange={(e) => handleInputChange(index, "payroll_no", e.target.value)}
-                                                    className="border-black rounded text-base py-2"
                                                 />
                                             </div>
                                         )}
@@ -215,7 +210,7 @@ function BulkMemberCreate({ closeModal, openModal }) {
                                         <div className="space-y-2">
                                             <Label
                                                 htmlFor={`members-${index}-phone`}
-                                                className="text-base text-black font-medium"
+                                                className="font-medium"
                                             >
                                                 Phone
                                             </Label>
@@ -225,14 +220,13 @@ function BulkMemberCreate({ closeModal, openModal }) {
                                                 placeholder="254700000000"
                                                 value={member.phone}
                                                 onChange={(e) => handleInputChange(index, "phone", e.target.value)}
-                                                className="border-black rounded text-base py-2"
                                             />
                                         </div>
 
                                         <div className="space-y-2">
                                             <Label
                                                 htmlFor={`members-${index}-email`}
-                                                className="text-base text-black font-medium"
+                                                className="font-medium"
                                             >
                                                 Email
                                             </Label>
@@ -242,7 +236,6 @@ function BulkMemberCreate({ closeModal, openModal }) {
                                                 placeholder="jdoe@example.com"
                                                 value={member.email}
                                                 onChange={(e) => handleInputChange(index, "email", e.target.value)}
-                                                className="border-black rounded text-base py-2"
                                             />
                                         </div>
                                     </div>
@@ -254,7 +247,7 @@ function BulkMemberCreate({ closeModal, openModal }) {
                                     type="button"
                                     variant="outline"
                                     onClick={addMember}
-                                    className="w-full border-dashed border-2 border-gray-300 text-gray-500 hover:text-black hover:border-black hover:bg-gray-50 flex items-center justify-center gap-2 py-6 text-base"
+                                    className="w-full border-dashed border-2 text-stone-500 hover:text-stone-900 hover:border-stone-300 flex items-center justify-center gap-2"
                                 >
                                     <Plus className="w-5 h-5" /> Add Another Member
                                 </Button>
@@ -266,13 +259,13 @@ function BulkMemberCreate({ closeModal, openModal }) {
                                 type="button"
                                 variant="outline"
                                 onClick={closeModal}
-                                className="border-black text-black hover:bg-gray-100 text-base py-2 px-4 w-full sm:w-auto"
+                                className="w-full sm:w-auto"
                             >
                                 Cancel
                             </Button>
-                            <Button
+                            <Button variant="outline"
                                 type="submit"
-                                className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-base py-2 px-4 w-full sm:w-auto"
+                                className="w-full sm:w-auto"
                                 disabled={loading || members.length === 0}
                             >
                                 {loading ? "Creating..." : "Create Members"}

@@ -39,9 +39,9 @@ const TableSkeleton = ({ rows = 5, cols = 5 }) => {
   return (
     <div className="space-y-4 w-full animate-pulse p-4">
       {[...Array(rows)].map((_, i) => (
-        <div key={i} className="flex gap-4 items-center py-2 border-b border-slate-100 last:border-0">
+        <div key={i} className="flex gap-4 items-center py-2 border-b border-stone-100 last:border-0">
           {[...Array(cols)].map((_, j) => (
-            <div key={j} className="h-6 bg-slate-100 rounded flex-1" />
+            <div key={j} className="h-6 bg-stone-100 rounded flex-1" />
           ))}
         </div>
       ))}
@@ -67,20 +67,20 @@ export default function LoanApplications() {
         return "bg-emerald-50 text-emerald-700 border-emerald-100";
       case "Rejected":
       case "Declined":
-        return "bg-slate-50 text-slate-700 border-slate-200";
+        return "bg-stone-50 text-stone-700 border-stone-200";
       case "In Progress":
       case "Amended":
         return "bg-blue-50 text-blue-700 border-blue-100";
       case "Ready for Submission":
         return "bg-indigo-50 text-indigo-700 border-indigo-100";
       default:
-        return "bg-slate-50 text-slate-600 border-slate-100";
+        return "bg-stone-50 text-stone-600 border-stone-100";
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50">
-      <div className="mx-auto p-4 sm:p-6 space-y-6">
+    <div className="w-full">
+      <div className="w-full space-y-6">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -95,16 +95,16 @@ export default function LoanApplications() {
 
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 tracking-tight">
+            <h1 className="text-xl font-semibold text-stone-900 tracking-tight">
               Loan Applications
             </h1>
-            <p className="text-slate-500 mt-1">
+            <p className="text-stone-500 mt-1">
               Manage and track your loan requests
             </p>
           </div>
           <Button
             onClick={() => setIsCreateModalOpen(true)}
-            className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] shadow-sm"
+            className="bg-[var(--primary)] hover:bg-[var(--primary-hover)]"
           >
             <Plus className="mr-2 h-4 w-4" />
             New Application
@@ -124,7 +124,7 @@ export default function LoanApplications() {
                 {isLoading ? (
                   <TableSkeleton rows={5} cols={6} />
                 ) : applications?.length === 0 ? (
-                  <div className="text-center py-12 bg-gray-50 rounded border border-dashed">
+                  <div className="text-center py-12 bg-stone-50 rounded border border-dashed">
                     <p className="text-muted-foreground">
                       No loan applications found.
                     </p>
@@ -140,7 +140,7 @@ export default function LoanApplications() {
                   <div className="rounded border overflow-x-auto">
                     <Table>
                       <TableHeader>
-                        <TableRow className="bg-gray-50">
+                        <TableRow className="bg-stone-50">
                           <TableHead>Reference</TableHead>
                           <TableHead>Product</TableHead>
                           <TableHead>Requested Amount</TableHead>
@@ -207,14 +207,14 @@ export default function LoanApplications() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
           <div className="bg-white rounded shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-6 border-b sticky top-0 bg-white z-10">
-              <h2 className="text-xl font-semibold text-gray-900">
+              <h2 className="text-xl font-semibold text-stone-900">
                 New Loan Application
               </h2>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsCreateModalOpen(false)}
-                className="h-8 w-8 rounded"
+                className="h-8 w-8"
               >
                 <X className="h-4 w-4" />
               </Button>

@@ -123,7 +123,7 @@ function VentureDepositsTable({ deposits }) {
             <div className="space-y-2">
               <Label
                 htmlFor="specificDate"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 Specific Date
               </Label>
@@ -138,13 +138,13 @@ function VentureDepositsTable({ deposits }) {
                   setMonth("");
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               />
             </div>
             <div className="space-y-2">
               <Label
                 htmlFor="startDate"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 Start Date
               </Label>
@@ -158,13 +158,13 @@ function VentureDepositsTable({ deposits }) {
                   setMonth("");
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               />
             </div>
             <div className="space-y-2">
               <Label
                 htmlFor="endDate"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 End Date
               </Label>
@@ -178,13 +178,13 @@ function VentureDepositsTable({ deposits }) {
                   setMonth("");
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               />
             </div>
             <div className="space-y-2">
               <Label
                 htmlFor="month"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 Month
               </Label>
@@ -199,14 +199,14 @@ function VentureDepositsTable({ deposits }) {
                   setEndDate("");
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               />
             </div>
 
             <div className="flex items-end">
               <Button
                 onClick={resetFilters}
-                className="w-full bg-gray-200 text-gray-700 hover:bg-gray-300"
+                className="w-full bg-stone-200 hover:bg-stone-300"
               >
                 Reset Filters
               </Button>
@@ -228,11 +228,11 @@ function VentureDepositsTable({ deposits }) {
           <Table>
             <TableHeader>
               <TableRow className="bg-primary hover:bg-primary">
-                <TableHead className="text-white font-semibold">Date</TableHead>
-                <TableHead className="text-white font-semibold">
+                <TableHead className="text-white">Date</TableHead>
+                <TableHead className="text-white">
                   Amount
                 </TableHead>
-                <TableHead className="text-white font-semibold">
+                <TableHead className="text-white">
                   Deposited By
                 </TableHead>
               </TableRow>
@@ -240,13 +240,13 @@ function VentureDepositsTable({ deposits }) {
             <TableBody>
               {paginatedDeposits?.map((deposit) => (
                 <TableRow key={deposit.reference} className="border-b">
-                  <TableCell className="text-sm text-gray-700">
+                  <TableCell className="text-sm text-stone-700">
                     {formatDate(deposit.created_at)}
                   </TableCell>
-                  <TableCell className="text-sm text-gray-700">
+                  <TableCell className="text-sm text-stone-700">
                     KES {parseFloat(deposit.amount).toFixed(2)}
                   </TableCell>
-                  <TableCell className="text-sm text-gray-700">
+                  <TableCell className="text-sm text-stone-700">
                     {deposit.deposited_by}
                   </TableCell>
                 </TableRow>
@@ -259,7 +259,7 @@ function VentureDepositsTable({ deposits }) {
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex items-center justify-between p-4 border-t">
-          <div className="text-sm text-gray-500">
+          <div className="text-sm text-stone-500">
             Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
             {Math.min(currentPage * itemsPerPage, totalItems)} of {totalItems}{" "}
             entries
@@ -268,11 +268,11 @@ function VentureDepositsTable({ deposits }) {
             <Button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
-              className="bg-primary hover:bg-[var(--primary-hover)] text-white text-sm disabled:opacity-50"
+              className="text-sm disabled:opacity-50"
             >
               Previous
             </Button>
-            {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-slate-400 text-sm select-none">...</span> : (((page) => (
+            {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-stone-400 text-sm select-none">...</span> : (((page) => (
               <Button
                 key={page}
                 onClick={() => handlePageChange(page)}
@@ -288,7 +288,7 @@ function VentureDepositsTable({ deposits }) {
             <Button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className="bg-primary hover:bg-[var(--primary-hover)] text-white text-sm disabled:opacity-50"
+              className="text-sm disabled:opacity-50"
             >
               Next
             </Button>

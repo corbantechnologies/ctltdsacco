@@ -82,7 +82,7 @@ function CreateDepositAdmin({ isOpen, onClose, refetchMember, accounts }) {
           {({ values, setFieldValue }) => (
             <Form className="space-y-4">
               <div className="space-y-2 flex flex-col">
-                <Label htmlFor="savings_account" className="text-black">
+                <Label htmlFor="savings_account">
                   Member Savings Account
                 </Label>
                 <Popover open={accountOpen} onOpenChange={setAccountOpen}>
@@ -92,7 +92,7 @@ function CreateDepositAdmin({ isOpen, onClose, refetchMember, accounts }) {
                       role="combobox"
                       aria-expanded={accountOpen}
                       className={cn(
-                        "w-full justify-between border-black font-normal",
+                        "w-full justify-between border-stone-300 font-normal",
                         !values.savings_account && "text-muted-foreground"
                       )}
                     >
@@ -145,7 +145,7 @@ function CreateDepositAdmin({ isOpen, onClose, refetchMember, accounts }) {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="amount" className="text-black">
+                <Label htmlFor="amount">
                   Amount
                 </Label>
                 <Field
@@ -153,7 +153,7 @@ function CreateDepositAdmin({ isOpen, onClose, refetchMember, accounts }) {
                   type="number"
                   id="amount"
                   name="amount"
-                  className="border-black "
+                  className="border-stone-300 "
                   placeholder="Enter deposit amount"
                   required
                   min="0.01"
@@ -162,7 +162,7 @@ function CreateDepositAdmin({ isOpen, onClose, refetchMember, accounts }) {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="transaction_date" className="text-black">
+                <Label htmlFor="transaction_date">
                   Transaction Date
                 </Label>
                 <Field
@@ -170,14 +170,14 @@ function CreateDepositAdmin({ isOpen, onClose, refetchMember, accounts }) {
                   type="date"
                   id="transaction_date"
                   name="transaction_date"
-                  className="border-black "
+                  className="border-stone-300 "
                   placeholder="Enter transaction date"
                   required
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="payment_method" className="text-black">
+                <Label htmlFor="payment_method">
                   Payment Method
                 </Label>
                 <Select
@@ -186,7 +186,7 @@ function CreateDepositAdmin({ isOpen, onClose, refetchMember, accounts }) {
                   disabled={isLoadingPayment}
                   required
                 >
-                  <SelectTrigger className="border-black w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue
                       placeholder={
                         isLoadingPayment ? "Loading..." : "Select payment method"
@@ -204,7 +204,7 @@ function CreateDepositAdmin({ isOpen, onClose, refetchMember, accounts }) {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="deposit_type" className="text-black">
+                <Label htmlFor="deposit_type">
                   Deposit Type
                 </Label>
                 <Select
@@ -212,7 +212,7 @@ function CreateDepositAdmin({ isOpen, onClose, refetchMember, accounts }) {
                   onValueChange={(value) => setFieldValue("deposit_type", value)}
                   required
                 >
-                  <SelectTrigger className="border-black w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select deposit type" />
                   </SelectTrigger>
                   <SelectContent>
@@ -230,7 +230,7 @@ function CreateDepositAdmin({ isOpen, onClose, refetchMember, accounts }) {
                   type="submit"
                   size={"sm"}
                   disabled={loading}
-                  className="bg-primary hover:bg-[var(--primary-hover)] text-white text-sm sm:text-base py-2 px-3 sm:px-4 flex-1 sm:flex-none"
+                  className="text-sm flex-1 sm:flex-none"
                 >
                   {loading ? "Depositing..." : "Deposit"}
                 </Button>

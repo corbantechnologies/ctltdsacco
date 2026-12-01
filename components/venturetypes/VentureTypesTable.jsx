@@ -66,11 +66,11 @@ function VentureTypesTable({ ventureTypes }) {
       <CardContent className="space-y-4">
         {/* Search Filter */}
         <div className="flex items-center gap-4">
-          <Label htmlFor="search" className="text-sm font-medium text-gray-700">
+          <Label htmlFor="search" className="text-sm font-medium text-stone-700">
             Search by Name
           </Label>
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
             <Input
               id="search"
               placeholder="Search venture types..."
@@ -79,20 +79,20 @@ function VentureTypesTable({ ventureTypes }) {
                 setSearchTerm(e.target.value);
                 setCurrentPage(1); // Reset to first page on search
               }}
-              className="pl-10 border-gray-300   rounded text-base"
+              className="pl-10"
             />
           </div>
         </div>
 
         {/* Table */}
-        <div className="rounded shadow-md overflow-hidden">
+        <div className="rounded shadow-sm overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow className="bg-[var(--accent)] hover:bg-[var(--accent)]">
-                <TableHead className="text-white font-semibold text-base">
+                <TableHead className="text-white">
                   Name
                 </TableHead>
-                <TableHead className="text-white font-semibold text-base">
+                <TableHead className="text-white">
                   Interest Rate
                 </TableHead>
               </TableRow>
@@ -101,9 +101,9 @@ function VentureTypesTable({ ventureTypes }) {
               {paginatedVentureTypes?.map((type) => (
                 <TableRow
                   key={type.reference}
-                  className="border-b border-gray-200"
+                  className="border-b border-stone-200"
                 >
-                  <TableCell className="font-medium text-gray-900">
+                  <TableCell className="font-medium text-stone-900">
                     {type.name}
                   </TableCell>
                   <TableCell className="font-semibold text-green-600">
@@ -118,21 +118,21 @@ function VentureTypesTable({ ventureTypes }) {
         {/* Pagination */}
         {totalPages > 1 && (
           <div className="flex items-center justify-between mt-4">
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-stone-500">
               Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
               {Math.min(currentPage * itemsPerPage, totalItems)} of {totalItems}{" "}
               entries
             </div>
             <div className="flex items-center gap-2">
-              <Button
+              <Button variant="outline"
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm disabled:opacity-50"
+                className="text-sm disabled:opacity-50"
                 aria-label="Previous page"
               >
                 Previous
               </Button>
-              {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-slate-400 text-sm select-none">...</span> : (((page) => (
+              {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-stone-400 text-sm select-none">...</span> : (((page) => (
                   <Button
                     key={page}
                     onClick={() => handlePageChange(page)}
@@ -146,10 +146,10 @@ function VentureTypesTable({ ventureTypes }) {
                     {page}
                   </Button>
                 ))(page)))}
-              <Button
+              <Button variant="outline"
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm disabled:opacity-50"
+                className="text-sm disabled:opacity-50"
                 aria-label="Next page"
               >
                 Next

@@ -153,8 +153,8 @@ export default function MpesaCreateLoanPaymentForm({
                                                     selectedType.value === type.value
                                                         ? "border-[var(--primary)] bg-[var(--primary)]/5 ring-1 ring-[var(--primary)]"
                                                         : isUnavailable
-                                                        ? "border-gray-200 bg-gray-50 opacity-50 cursor-not-allowed"
-                                                        : "border-gray-200 hover:border-gray-400 hover:bg-gray-50"
+                                                        ? "border-stone-200 bg-stone-50 opacity-50 cursor-not-allowed"
+                                                        : "border-stone-200 hover:border-stone-400 hover:bg-stone-50"
                                                 }`}
                                             >
                                                 <div className="flex items-center justify-between">
@@ -162,7 +162,7 @@ export default function MpesaCreateLoanPaymentForm({
                                                         <p className={`text-sm font-medium ${
                                                             selectedType.value === type.value
                                                                 ? "text-[var(--primary)]"
-                                                                : "text-gray-800"
+                                                                : "text-stone-800"
                                                         }`}>
                                                             {type.label}
                                                         </p>
@@ -199,7 +199,7 @@ export default function MpesaCreateLoanPaymentForm({
                                     readOnly={!selectedType.editable}
                                     placeholder={selectedType.editable ? "Enter amount" : "Select a type above"}
                                     className={`${errors.amount && touched.amount ? "border-red-500" : ""} ${
-                                        !selectedType.editable ? "bg-gray-50 cursor-not-allowed" : ""
+                                        !selectedType.editable ? "bg-stone-50 cursor-not-allowed" : ""
                                     }`}
                                 />
                                 <ErrorMessage name="amount" component="p" className="text-red-500 text-xs" />
@@ -234,7 +234,7 @@ export default function MpesaCreateLoanPaymentForm({
                             <Button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] h-11"
+                                className="w-full bg-[var(--primary)] hover:bg-[var(--primary-hover)]"
                             >
                                 {loading ? (
                                     <>

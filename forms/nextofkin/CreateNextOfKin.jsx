@@ -132,7 +132,7 @@ function CreateNextOfKin({ onClose, isOpen, refetchAccount }) {
             <DialogFooter>
               <Button
                 type="submit"
-                className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-base py-2 px-4 w-full sm:w-auto"
+                className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white w-full sm:w-auto"
                 disabled={loading}
               >
                 Submit

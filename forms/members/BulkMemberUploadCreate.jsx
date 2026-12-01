@@ -72,19 +72,19 @@ function BulkMemberUploadCreate({ closeModal, openModal }) {
         <Dialog open={openModal} onOpenChange={closeModal}>
             <DialogContent className="w-full sm:max-w-xl h-auto p-4 sm:p-6 bg-white shrink-0">
                 <DialogHeader>
-                    <DialogTitle className="text-2xl font-bold ">
+                    <DialogTitle className="text-2xl font-semibold ">
                         Bulk Upload Members (CSV)
                     </DialogTitle>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="space-y-4">
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-stone-500">
                             Upload a CSV file containing member data. Ensure it has the correct headers: salutation, first_name, last_name, gender, email, employer, payroll_no, phone.
                         </p>
 
                         <div
-                            className={`border-2 border-dashed rounded p-8 flex flex-col items-center justify-center text-center ${file ? "border-green-500 bg-green-50" : "border-gray-300 hover:border-black"
+                            className={`border-2 border-dashed rounded p-8 flex flex-col items-center justify-center text-center ${file ? "border-green-500 bg-green-50" : "border-stone-300 hover:border-stone-300"
                                 } transition-colors cursor-pointer`}
                             onClick={() => !file && fileInputRef.current?.click()}
                         >
@@ -102,8 +102,8 @@ function BulkMemberUploadCreate({ closeModal, openModal }) {
                                         <FileUp className="w-8 h-8" />
                                     </div>
                                     <div>
-                                        <p className="font-semibold text-gray-900">{file.name}</p>
-                                        <p className="text-sm text-gray-500">
+                                        <p className="font-semibold text-stone-900">{file.name}</p>
+                                        <p className="text-sm text-stone-500">
                                             {(file.size / 1024).toFixed(2)} KB
                                         </p>
                                     </div>
@@ -121,13 +121,13 @@ function BulkMemberUploadCreate({ closeModal, openModal }) {
                                 </div>
                             ) : (
                                 <div className="flex flex-col items-center space-y-2">
-                                    <div className="p-3 bg-gray-100 rounded text-gray-500">
+                                    <div className="p-3 bg-stone-100 rounded text-stone-500">
                                         <FileUp className="w-8 h-8" />
                                     </div>
-                                    <p className="font-semibold text-gray-700">
+                                    <p className="font-semibold text-stone-700">
                                         Click to browse 
                                     </p>
-                                    <p className="text-sm text-gray-500">Only CSV files are supported</p>
+                                    <p className="text-sm text-stone-500">Only CSV files are supported</p>
                                 </div>
                             )}
                         </div>
@@ -141,13 +141,13 @@ function BulkMemberUploadCreate({ closeModal, openModal }) {
                                 clearFile();
                                 closeModal();
                             }}
-                            className="border-black text-black hover:bg-gray-100 text-base py-2 px-4 w-full sm:w-auto"
+                            className="w-full sm:w-auto"
                         >
                             Cancel
                         </Button>
-                        <Button
+                        <Button variant="outline"
                             type="submit"
-                            className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-base py-2 px-4 w-full sm:w-auto"
+                            className="w-full sm:w-auto"
                             disabled={loading || !file}
                         >
                             {loading ? "Uploading..." : "Upload Members"}

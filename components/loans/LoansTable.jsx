@@ -67,14 +67,14 @@ function LoansTable({ loans, isLoading, route }) {
       case "Pending":
         return "bg-amber-50 text-amber-700 border border-amber-100/50";
       case "Inactive":
-        return "bg-slate-50 text-slate-700 border border-slate-200";
+        return "bg-stone-50 text-stone-700 border border-stone-200";
       default:
-        return "bg-slate-50 text-slate-600 border border-slate-100";
+        return "bg-stone-50 text-stone-600 border border-stone-100";
     }
   };
 
   if (isLoading) {
-    return <div className="text-center text-gray-700">Loading loans...</div>;
+    return <div className="text-center text-stone-700">Loading loans...</div>;
   }
 
   if (!loans || loans.length === 0) {
@@ -84,7 +84,7 @@ function LoansTable({ loans, isLoading, route }) {
           <CardTitle className="text-xl text-[var(--primary)]">My Loans</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-center text-gray-700">No loans found.</div>
+          <div className="text-center text-stone-700">No loans found.</div>
         </CardContent>
       </Card>
     );
@@ -101,7 +101,7 @@ function LoansTable({ loans, isLoading, route }) {
           <div className="flex items-center gap-4">
             <Label
               htmlFor="loan-type-filter"
-              className="text-sm font-medium text-gray-700"
+              className="text-sm font-medium text-stone-700"
             >
               Filter by Loan Type
             </Label>
@@ -112,7 +112,7 @@ function LoansTable({ loans, isLoading, route }) {
                 setFilterType(e.target.value);
                 setCurrentPage(1); // Reset to first page on filter change
               }}
-              className="w-[200px] h-10 px-3 py-2 rounded border border-gray-300 bg-white text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
+              className="w-[200px] px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               aria-label="Filter by loan type"
             >
               {loanTypes.map((type) => (
@@ -124,26 +124,26 @@ function LoansTable({ loans, isLoading, route }) {
           </div>
 
           {/* Table */}
-          <div className="bg-white shadow-sm border border-slate-100 rounded overflow-hidden">
+          <div className="bg-white shadow-sm border border-stone-100 rounded overflow-hidden">
             <Table>
               <TableHeader>
                 <TableRow className="bg-[var(--primary)] hover:bg-[var(--primary-hover)]">
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Loan Type
                   </TableHead>
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Account
                   </TableHead>
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Loan Amount
                   </TableHead>
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Balance
                   </TableHead>
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Status
                   </TableHead>
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Action
                   </TableHead>
                 </TableRow>
@@ -152,30 +152,30 @@ function LoansTable({ loans, isLoading, route }) {
                 {paginatedLoans?.map((loan) => (
                   <TableRow
                     key={loan.reference}
-                    className="border-b border-gray-200"
+                    className="border-b border-stone-200"
                   >
-                    <TableCell className="text-sm text-gray-700">
+                    <TableCell className="text-sm text-stone-700">
                       {loan.loan_type}
                     </TableCell>
-                    <TableCell className="text-sm text-gray-700">
+                    <TableCell className="text-sm text-stone-700">
                       {loan.account_number}
                     </TableCell>
-                    <TableCell className="text-sm text-gray-700">
+                    <TableCell className="text-sm text-stone-700">
                       KES {parseFloat(loan.loan_amount).toFixed(2)}
                     </TableCell>
-                    <TableCell className="text-sm text-gray-700">
+                    <TableCell className="text-sm text-stone-700">
                       KES {parseFloat(loan.outstanding_balance).toFixed(2)}
                     </TableCell>
                     <TableCell className="text-sm">
                       <span
-                        className={`px-2 py-0.5 font-bold uppercase tracking-wider text-[10px] rounded ${getStatusColor(
+                        className={`px-2 py-0.5 font-semibold uppercase tracking-wider text-[10px] rounded ${getStatusColor(
                           getStatus(loan),
                         )}`}
                       >
                         {getStatus(loan)}
                       </span>
                     </TableCell>
-                    <TableCell className="text-sm text-gray-700">
+                    <TableCell className="text-sm text-stone-700">
                       <Link
                         href={`/${route || "member"}/loans/${loan?.reference || loan?.account_number || loan?.identity}`}
                         className="text-[var(--primary)] hover:underline cursor-pointer"
@@ -191,7 +191,7 @@ function LoansTable({ loans, isLoading, route }) {
 
           {/* Pagination */}
           <div className="flex items-center justify-between mt-4">
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-stone-500">
               Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
               {Math.min(currentPage * itemsPerPage, totalItems)} of {totalItems}{" "}
               entries
@@ -207,7 +207,7 @@ function LoansTable({ loans, isLoading, route }) {
               </Button>
               {getPageNumbers(currentPage, totalPages).map((page, index) =>
                 page === "..." ? (
-                  <span key={`ellipsis-${index}`} className="px-2 py-1 text-slate-400 text-sm select-none">...</span>
+                  <span key={`ellipsis-${index}`} className="px-2 py-1 text-stone-400 text-sm select-none">...</span>
                 ) : (
                   <Button
                     key={page}

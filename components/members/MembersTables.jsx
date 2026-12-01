@@ -66,7 +66,6 @@ const MembersTable = ({ members, refetchMembers, router }) => (
                     onClick={() => {
                       router?.push(`/sacco-admin/members/${member?.member_no}`);
                     }}
-                    className="bg-primary hover:bg-primary/90"
                   >
                     Manage
                   </Button>

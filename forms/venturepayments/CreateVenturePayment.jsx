@@ -52,13 +52,13 @@ function CreateVenturePayment({ isOpen, onClose, refetchMember, ventures }) {
           {({ values }) => (
             <Form className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="venture_account" className="text-black">
+                <Label htmlFor="venture_account">
                   Venture Account
                 </Label>
                 <Field
                   as="select"
                   name="venture_account"
-                  className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2   transition-colors"
+                  className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2   transition-colors"
                 >
                   <option value="" label="Select account" />
                   {ventures?.map((venture) => (
@@ -72,23 +72,23 @@ function CreateVenturePayment({ isOpen, onClose, refetchMember, ventures }) {
                 </Field>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="amount" className="text-black">
+                <Label htmlFor="amount">
                   Amount
                 </Label>
                 <Field
                   type="number"
                   name="amount"
-                  className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2   transition-colors"
+                  className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2   transition-colors"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="payment_method" className="text-black">
+                <Label htmlFor="payment_method">
                   Payment Method
                 </Label>
                 <Field
                   as="select"
                   name="payment_method"
-                  className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2   transition-colors"
+                  className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2   transition-colors"
                 >
                   <option value="" label="Select payment method" />
                   <option value="Cash">Cash</option>
@@ -104,7 +104,6 @@ function CreateVenturePayment({ isOpen, onClose, refetchMember, ventures }) {
                   type="button"
                   variant="outline"
                   onClick={onClose}
-                  className="border-black text-black hover:bg-gray-100"
                 >
                   Cancel
                 </Button>
@@ -112,7 +111,7 @@ function CreateVenturePayment({ isOpen, onClose, refetchMember, ventures }) {
                   type="submit"
                   size={"sm"}
                   disabled={loading}
-                  className="bg-primary hover:bg-[var(--primary-hover)] text-white text-sm sm:text-base py-2 px-3 sm:px-4 flex-1 sm:flex-none"
+                  className="text-sm flex-1 sm:flex-none"
                 >
                   {loading ? "Processing..." : "Pay"}
                 </Button>

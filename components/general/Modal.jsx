@@ -58,11 +58,11 @@ export default function Modal({
                 {/* Header */}
                 <div className="flex items-center justify-between p-6 border-b bg-white shrink-0">
                     <div className="space-y-1">
-                        <h2 className="text-xl font-bold text-slate-900 leading-none">
+                        <h2 className="text-xl font-semibold text-stone-900 leading-none">
                             {title}
                         </h2>
                         {description && (
-                            <p className="text-sm text-slate-500 font-medium">
+                            <p className="text-sm text-stone-500 font-medium">
                                 {description}
                             </p>
                         )}
@@ -72,21 +72,21 @@ export default function Modal({
                             variant="ghost"
                             size="icon"
                             onClick={onClose}
-                            className="h-8 w-8 rounded hover:bg-slate-100 transition-colors"
+                            className="h-8 w-8 transition-colors"
                         >
-                            <X className="h-4 w-4 text-slate-500" />
+                            <X className="h-4 w-4 text-stone-500" />
                         </Button>
                     )}
                 </div>
 
                 {/* Body */}
-                <div className="flex-1 overflow-y-auto p-6 scrollbar-thin scrollbar-thumb-slate-200">
+                <div className="flex-1 overflow-y-auto p-6 scrollbar-thin scrollbar-thumb-stone-200">
                     {children}
                 </div>
 
                 {/* Footer */}
                 {footer && (
-                    <div className="bg-slate-50/80 p-4 border-t flex justify-end gap-3 shrink-0">
+                    <div className="bg-stone-50/80 p-4 border-t flex justify-end gap-3 shrink-0">
                         {footer}
                     </div>
                 )}

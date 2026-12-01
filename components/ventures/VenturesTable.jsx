@@ -59,7 +59,7 @@ function VenturesTable({ ventures, isLoading, route }) {
   };
 
   if (isLoading) {
-    return <div className="text-center text-gray-700">Loading ventures...</div>;
+    return <div className="text-center text-stone-700">Loading ventures...</div>;
   }
 
   if (!ventures || ventures.length === 0) {
@@ -71,7 +71,7 @@ function VenturesTable({ ventures, isLoading, route }) {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-center text-gray-700">No ventures found.</div>
+          <div className="text-center text-stone-700">No ventures found.</div>
         </CardContent>
       </Card>
     );
@@ -90,7 +90,7 @@ function VenturesTable({ ventures, isLoading, route }) {
           <div className="flex items-center gap-4">
             <Label
               htmlFor="venture-type-filter"
-              className="text-sm font-medium text-gray-700"
+              className="text-sm font-medium text-stone-700"
             >
               Filter by Venture Type
             </Label>
@@ -103,7 +103,7 @@ function VenturesTable({ ventures, isLoading, route }) {
             >
               <SelectTrigger
                 id="venture-type-filter"
-                className="w-[200px] border-gray-300 focus:ring-[#067a46] focus:border-[#067a46]"
+                className="w-[200px] focus:ring-[#067a46] focus:border-[#067a46]"
                 aria-label="Filter by venture type"
               >
                 <SelectValue placeholder="Select venture type" />
@@ -119,23 +119,23 @@ function VenturesTable({ ventures, isLoading, route }) {
           </div>
 
           {/* Table */}
-          <div className="bg-white shadow-sm border border-slate-100 rounded overflow-hidden">
+          <div className="bg-white shadow-sm border border-stone-100 rounded overflow-hidden">
             <Table>
               <TableHeader>
                 <TableRow className="bg-[var(--primary)] hover:bg-[var(--primary-hover)]">
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Venture Type
                   </TableHead>
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Account Number
                   </TableHead>
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Balance
                   </TableHead>
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Status
                   </TableHead>
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Action
                   </TableHead>
                 </TableRow>
@@ -144,28 +144,28 @@ function VenturesTable({ ventures, isLoading, route }) {
                 {paginatedVentures?.map((venture) => (
                   <TableRow
                     key={venture.identity}
-                    className="border-b border-gray-200"
+                    className="border-b border-stone-200"
                   >
-                    <TableCell className="text-sm text-gray-700">
+                    <TableCell className="text-sm text-stone-700">
                       {venture.venture_type}
                     </TableCell>
-                    <TableCell className="text-sm text-gray-700">
+                    <TableCell className="text-sm text-stone-700">
                       {venture.account_number}
                     </TableCell>
-                    <TableCell className="text-sm text-gray-700">
+                    <TableCell className="text-sm text-stone-700">
                       KES {parseFloat(venture.balance).toFixed(2)}
                     </TableCell>
                     <TableCell className="text-sm">
                       <span
-                        className={`px-2 py-0.5 font-bold uppercase tracking-wider text-[10px] rounded border ${venture.is_active
+                        className={`px-2 py-0.5 font-semibold uppercase tracking-wider text-[10px] rounded border ${venture.is_active
                             ? "bg-emerald-50 text-emerald-700 border-emerald-100/50"
-                            : "bg-slate-50 text-slate-700 border-slate-200"
+                            : "bg-stone-50 text-stone-700 border-stone-200"
                           }`}
                       >
                         {venture.is_active ? "Active" : "Inactive"}
                       </span>
                     </TableCell>
-                    <TableCell className="text-sm text-gray-700">
+                    <TableCell className="text-sm text-stone-700">
                       <Link
                         href={`/${route}/ventures/${venture.identity}`}
                         className="text-[#067a46] hover:underline cursor-pointer"
@@ -181,7 +181,7 @@ function VenturesTable({ ventures, isLoading, route }) {
 
           {/* Pagination */}
           <div className="flex items-center justify-between mt-4">
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-stone-500">
               Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
               {Math.min(currentPage * itemsPerPage, totalItems)} of {totalItems}{" "}
               entries
@@ -195,7 +195,7 @@ function VenturesTable({ ventures, isLoading, route }) {
               >
                 Previous
               </Button>
-              {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-slate-400 text-sm select-none">...</span> : (((page) => (
+              {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-stone-400 text-sm select-none">...</span> : (((page) => (
                   <Button
                     key={page}
                     onClick={() => handlePageChange(page)}

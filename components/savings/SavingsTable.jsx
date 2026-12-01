@@ -60,7 +60,7 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
   };
 
   if (isLoading) {
-    return <div className="text-center text-gray-700">Loading savings...</div>;
+    return <div className="text-center text-stone-700">Loading savings...</div>;
   }
 
   if (!savings || savings.length === 0) {
@@ -70,7 +70,7 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
           <CardTitle className="text-xl text-primary">My Savings</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-center text-gray-700">No savings found.</div>
+          <div className="text-center text-stone-700">No savings found.</div>
         </CardContent>
       </Card>
     );
@@ -87,7 +87,7 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <Label
               htmlFor="account-type-filter"
-              className="text-sm font-medium text-gray-700"
+              className="text-sm font-medium text-stone-700"
             >
               Filter by Account Type
             </Label>
@@ -100,7 +100,7 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
             >
               <SelectTrigger
                 id="account-type-filter"
-                className="w-full sm:w-[200px] border-gray-300 focus:ring-primary focus:border-primary"
+                className="w-full sm:w-[200px]"
                 aria-label="Filter by account type"
               >
                 <SelectValue placeholder="Select account type" />
@@ -116,23 +116,23 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
           </div>
 
           {/* Table */}
-          <div className="bg-white shadow-sm border border-slate-100 rounded overflow-x-auto">
+          <div className="bg-white shadow-sm border border-stone-100 rounded overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow className="bg-[var(--primary)] hover:bg-[var(--primary-hover)]">
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Account Type
                   </TableHead>
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Account Number
                   </TableHead>
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Balance
                   </TableHead>
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Status
                   </TableHead>
-                  <TableHead className="text-white font-bold text-sm h-12">
+                  <TableHead className="text-white">
                     Action
                   </TableHead>
                 </TableRow>
@@ -141,28 +141,28 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
                 {paginatedSavings?.map((saving) => (
                   <TableRow
                     key={saving.identity}
-                    className="border-b border-gray-200"
+                    className="border-b border-stone-200"
                   >
-                    <TableCell className="text-sm text-gray-700">
+                    <TableCell className="text-sm text-stone-700">
                       {saving.account_type}
                     </TableCell>
-                    <TableCell className="text-sm text-gray-700">
+                    <TableCell className="text-sm text-stone-700">
                       {saving.account_number}
                     </TableCell>
-                    <TableCell className="text-sm text-gray-700">
+                    <TableCell className="text-sm text-stone-700">
                       KES {parseFloat(saving.balance).toFixed(2)}
                     </TableCell>
                     <TableCell className="text-sm">
                       <span
-                        className={`px-2 py-0.5 font-bold uppercase tracking-wider text-[10px] rounded border ${saving.is_active
+                        className={`px-2 py-0.5 font-semibold uppercase tracking-wider text-[10px] rounded border ${saving.is_active
                             ? "bg-emerald-50 text-emerald-700 border-emerald-100/50"
-                            : "bg-slate-50 text-slate-700 border-slate-200"
+                            : "bg-stone-50 text-stone-700 border-stone-200"
                           }`}
                       >
                         {saving.is_active ? "Active" : "Inactive"}
                       </span>
                     </TableCell>
-                    <TableCell className="text-sm text-gray-700">
+                    <TableCell className="text-sm text-stone-700">
                       <Link
                         href={`/${route || "member"}/savings/${saving?.reference || saving?.account_number || saving?.identity}`}
                         className="text-primary hover:underline cursor-pointer"
@@ -178,7 +178,7 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
 
           {/* Pagination */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4">
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-stone-500">
               Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
               {Math.min(currentPage * itemsPerPage, totalItems)} of {totalItems}{" "}
               entries
@@ -187,14 +187,14 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
               <Button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="bg-primary hover:bg-[#067a46] text-white text-sm disabled:opacity-50"
+                className="hover:bg-[#067a46] text-sm disabled:opacity-50"
                 aria-label="Previous page"
               >
                 Previous
               </Button>
               {getPageNumbers(currentPage, totalPages).map((page, index) =>
                 page === "..." ? (
-                  <span key={`ellipsis-${index}`} className="px-2 py-1 text-slate-400 text-sm select-none">...</span>
+                  <span key={`ellipsis-${index}`} className="px-2 py-1 text-stone-400 text-sm select-none">...</span>
                 ) : (
                   <Button
                     key={page}
@@ -213,7 +213,7 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
               <Button
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="bg-primary hover:bg-[#067a46] text-white text-sm disabled:opacity-50"
+                className="hover:bg-[#067a46] text-sm disabled:opacity-50"
                 aria-label="Next page"
               >
                 Next

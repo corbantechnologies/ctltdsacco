@@ -83,20 +83,20 @@ const SettingsSkeleton = () => (
   <div className="mx-auto p-4 space-y-8 animate-pulse">
     <div className="flex justify-between items-center">
       <div className="space-y-2">
-        <div className="h-6 w-48 bg-slate-200 rounded" />
-        <div className="h-4 w-64 bg-slate-200 rounded" />
+        <div className="h-6 w-48 bg-stone-200 rounded" />
+        <div className="h-4 w-64 bg-stone-200 rounded" />
       </div>
     </div>
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div className="lg:col-span-2 h-96 bg-slate-200 rounded-lg" />
-      <div className="h-96 bg-slate-200 rounded-lg" />
+      <div className="lg:col-span-2 h-96 bg-stone-200 rounded-lg" />
+      <div className="h-96 bg-stone-200 rounded-lg" />
     </div>
   </div>
 );
 
   if (isLoadingMember) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="w-full">
         <SettingsSkeleton />
       </div>
     );
@@ -107,7 +107,7 @@ const SettingsSkeleton = () => (
     member?.employment_type || member?.employer || member?.job_title;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="w-full">
       <div className="mx-auto p-4 space-y-8">
         <Breadcrumb>
           <BreadcrumbList>
@@ -151,7 +151,7 @@ const SettingsSkeleton = () => (
                   <Button
                     onClick={() => setUpdateModal(true)}
                     size="sm"
-                    className="bg-primary hover:bg-primary/90 text-white px-8 w-full sm:w-auto"
+                    className="w-full sm:w-auto"
                   >
                     Update Account
                   </Button>
@@ -159,7 +159,7 @@ const SettingsSkeleton = () => (
                     onClick={() => setPasswordModal(true)}
                     size="sm"
                     variant="destructive"
-                    className="px-8 w-full sm:w-auto"
+                    className="w-full sm:w-auto"
                   >
                     Change Password
                   </Button>
@@ -171,7 +171,7 @@ const SettingsSkeleton = () => (
 
         <div className="grid lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <User className="h-6 w-6 text-primary" />
@@ -190,7 +190,7 @@ const SettingsSkeleton = () => (
 
             {/* Only show Employment Details if data exists */}
             {hasEmploymentData && (
-              <Card className="shadow-md">
+              <Card className="shadow-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-xl">
                     <Building className="h-6 w-6 text-primary" />
@@ -206,7 +206,7 @@ const SettingsSkeleton = () => (
             )}
 
             {/* Savings Accounts */}
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <Wallet className="h-6 w-6 text-primary" />
@@ -232,7 +232,7 @@ const SettingsSkeleton = () => (
             </Card>
 
             {/* Loan Accounts */}
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <CreditCard className="h-6 w-6 text-primary" />
@@ -258,7 +258,7 @@ const SettingsSkeleton = () => (
             </Card>
 
             {/* Next of Kin */}
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <User className="h-6 w-6 text-primary" />
@@ -277,7 +277,7 @@ const SettingsSkeleton = () => (
                     <Button
                       onClick={() => setNextOfKinModal(true)}
                       size="sm"
-                      className="bg-primary hover:bg-primary/90 text-white whitespace-nowrap"
+                      className="whitespace-nowrap"
                     >
                       Add New ({remainingPercentage}% left)
                     </Button>
@@ -329,7 +329,7 @@ const SettingsSkeleton = () => (
           </div>
 
           <div className="space-y-8">
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <Shield className="h-5 w-5 text-primary" />
@@ -343,7 +343,7 @@ const SettingsSkeleton = () => (
               </CardContent>
             </Card>
 
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <Clock className="h-5 w-5 text-primary" />

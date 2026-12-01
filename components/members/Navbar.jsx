@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { Button } from "@/components/ui/button";
+import SupportCount from "@/components/support/SupportCount";
 import {
   Menu as MenuIcon,
   X as XIcon,
@@ -18,6 +19,7 @@ import {
   Settings,
   HelpCircle,
   LogOut,
+  LifeBuoy,
   User,
   CreditCard,
   TrendingUp,
@@ -65,6 +67,7 @@ const getMenuLinks = () => [
   { label: "Loan Applications", href: "/member/loan-applications", icon: FileText },
   { label: "Guarantor Profile", href: "/member/guarantorprofile", icon: ShieldCheck },
   { label: "Profile Settings", href: "/member/settings", icon: Settings },
+  { label: "Support", href: "/member/support", icon: LifeBuoy, count: true },
   { label: "Help Center", href: "/member/help", icon: HelpCircle },
 ];
 
@@ -130,6 +133,7 @@ function MemberNavbar() {
                 />
               )}
               <span>{link.label}</span>
+              {link.count && <SupportCount />}
             </Link>
           );
         })}

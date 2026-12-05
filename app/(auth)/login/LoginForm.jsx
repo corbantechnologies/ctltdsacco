@@ -50,8 +50,18 @@ function LoginForm() {
         if (session?.user?.is_superuser === true || session?.user?.is_staff === true) {
           toast?.error("Superuser account. Redirecting to Superuser Portal...");
           redirectExternal(process.env.NEXT_PUBLIC_SUPERUSER_URL, "/login");
-        } else if (session?.user?.is_sacco_admin === true) {
-          toast?.error("Admin account. Redirecting to Admin Portal...");
+        } else if (
+          session?.user?.is_sacco_admin === true ||
+          session?.user?.user_type === "staff" ||
+          // A member who is also staff uses the admin portal, like SACCO
+          // admins, unless their staff access has ended.
+          (session?.user?.user_type === "hybrid" && !session?.user?.staff_access_problem)
+        ) {
+          toast?.error(
+            session?.user?.is_sacco_admin === true
+              ? "Admin account. Redirecting to Admin Portal..."
+              : "Staff account. Redirecting to Admin Portal..."
+          );
           redirectExternal(process.env.NEXT_PUBLIC_ADMIN_URL, "/login");
         } else {
           toast?.success("Login successful! Redirecting...");

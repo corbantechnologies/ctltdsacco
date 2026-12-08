@@ -86,7 +86,7 @@ export default function LoanApplicationDetail({ params }) {
       refetch();
     } catch (error) {
       console.error("Submission failed", error);
-      toast.error("Failed to submit application. Please try again.");
+      toast.error(error?.response?.data?.detail || "Failed to submit application. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -120,7 +120,7 @@ export default function LoanApplicationDetail({ params }) {
                   refetch();
                 } catch (error) {
                   console.error("Submission failed", error);
-                  toast.error("Failed to submit application.");
+                  toast.error(error?.response?.data?.detail || "Failed to submit application.");
                 } finally {
                   setIsSubmitting(false);
                 }

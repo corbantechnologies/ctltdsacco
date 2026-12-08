@@ -59,7 +59,10 @@ export function CreateLoanApplication({ onSuccess, memberPath }) {
           console.log("Loan Application Error:", error);
           const errorData = error?.response?.data;
 
-          if (errorData) {
+          if (typeof errorData?.detail === "string") {
+            // For example "temporarily unavailable" while the SACCO updates its records.
+            toast.error(errorData.detail);
+          } else if (errorData) {
             // Handle nested error objects or arrays from backend
             const firstErrorKey = Object.keys(errorData)[0];
             const firstError = errorData[firstErrorKey];

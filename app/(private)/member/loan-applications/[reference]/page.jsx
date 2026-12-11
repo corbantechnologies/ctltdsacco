@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmToast } from "@/lib/confirm-toast";
 import React, { use, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { useRouter } from "next/navigation";
@@ -151,9 +152,9 @@ export default function LoanApplicationDetail({ params }) {
 
   const handleRejectAmendment = async () => {
     if (
-      !confirm(
-        "Are you sure you want to reject this amendment? This will cancel your application."
-      )
+      !(await confirmToast(
+        "Are you sure you want to reject this amendment? This will cancel your application.", { danger: true }
+      ))
     )
       return;
     setIsSubmitting(true);
@@ -171,9 +172,9 @@ export default function LoanApplicationDetail({ params }) {
 
   const handleDeleteApplication = async () => {
     if (
-      !confirm(
-        "Are you sure you want to delete this loan application? This action cannot be undone."
-      )
+      !(await confirmToast(
+        "Are you sure you want to delete this loan application? This action cannot be undone.", { danger: true }
+      ))
     )
       return;
     setIsSubmitting(true);

@@ -73,6 +73,8 @@ function LoanDetail() {
         loan?.projection_snapshot?.schedule || [],
         [loan]
     );
+    const hasInsurance = schedule.some((r) => Number(r.insurance_due || 0) > 0);
+    const insuranceOwed = Number(loan?.insurance_owed || 0);
 
     const allTransactions = useMemo(() => {
         if (!loan) return [];
@@ -231,6 +233,9 @@ function LoanDetail() {
                                         <div className="text-left sm:text-right pl-12 sm:pl-0">
                                             <p className="text-lg sm:text-xl xl:text-2xl font-semibold break-words text-[var(--accent)]">{formatCurrency(loan.outstanding_balance)}</p>
                                             <p className="text-[11px] text-muted-foreground">Current total owed</p>
+                                            {insuranceOwed > 0 && (
+                                                <p className="text-[11px] text-sky-700">+ Loan insurance {formatCurrency(insuranceOwed)}</p>
+                                            )}
                                         </div>
                                     </div>
 
@@ -390,6 +395,7 @@ function LoanDetail() {
                                             <TableHead>Due Date</TableHead>
                                             <TableHead>Principal</TableHead>
                                             <TableHead>{loan.product_details?.interest_method === "Flat" ? "Interest (Flat)" : "Interest (Reducing)"}</TableHead>
+                                            {hasInsurance && <TableHead>Insurance</TableHead>}
                                             <TableHead>Total Due</TableHead>
                                             <TableHead>Principal Paid</TableHead>
                                             <TableHead>Interest Paid</TableHead>
@@ -406,6 +412,7 @@ function LoanDetail() {
                                                 <TableCell>{formatDate(item.due_date)}</TableCell>
                                                 <TableCell>{formatCurrency(item.principal_due)}</TableCell>
                                                 <TableCell>{formatCurrency(item.interest_due)}</TableCell>
+                                                {hasInsurance && <TableCell>{formatCurrency(item.insurance_due || 0)}</TableCell>}
                                                 
                                                 <TableCell className="font-semibold text-[var(--primary)]">{formatCurrency(item.total_due)}</TableCell>
                                                 <TableCell>{formatCurrency(item.principal_paid || 0)}</TableCell>

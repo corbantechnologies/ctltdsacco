@@ -1,5 +1,6 @@
 "use client";
 
+import { PaymentSplit, PaymentSplitTotals } from "@/components/loans/PaymentSplit";
 import React, { useState, useMemo } from "react";
 import { format, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
 import { useParams } from "next/navigation";
@@ -234,7 +235,7 @@ function LoanDetail() {
                                             <p className="text-lg sm:text-xl xl:text-2xl font-semibold break-words text-[var(--accent)]">{formatCurrency(loan.outstanding_balance)}</p>
                                             <p className="text-[11px] text-muted-foreground">Current total owed</p>
                                             {insuranceOwed > 0 && (
-                                                <p className="text-[11px] text-sky-700">+ Loan insurance {formatCurrency(insuranceOwed)}</p>
+                                                <p className="text-[11px] text-sky-700">+ Loan insurance {formatCurrency(insuranceOwed)} (paid {formatCurrency(loan.insurance_paid)} of {formatCurrency(loan.total_insurance)})</p>
                                             )}
                                         </div>
                                     </div>
@@ -399,6 +400,7 @@ function LoanDetail() {
                                             <TableHead>Total Due</TableHead>
                                             <TableHead>Principal Paid</TableHead>
                                             <TableHead>Interest Paid</TableHead>
+                                            {hasInsurance && <TableHead>Insurance Paid</TableHead>}
                                             <TableHead>Total Paid</TableHead>
                                             <TableHead>Uncleared</TableHead>
                                             <TableHead>Status</TableHead>
@@ -417,6 +419,7 @@ function LoanDetail() {
                                                 <TableCell className="font-semibold text-[var(--primary)]">{formatCurrency(item.total_due)}</TableCell>
                                                 <TableCell>{formatCurrency(item.principal_paid || 0)}</TableCell>
                                                 <TableCell>{formatCurrency(item.interest_paid || 0)}</TableCell>
+                                                {hasInsurance && <TableCell className="text-sky-700">{formatCurrency(item.insurance_paid || 0)}</TableCell>}
                                                 <TableCell className="font-medium">{formatCurrency(item.amount_paid || 0)}</TableCell>
                                                 <TableCell className="font-medium text-amber-700">{formatCurrency((item.total_due || 0) - (item.amount_paid || 0))}</TableCell>
                                                 <TableCell>
@@ -467,12 +470,14 @@ function LoanDetail() {
                                 </div>
 
                                 <div className="overflow-x-auto rounded-lg border">
+                                    <PaymentSplitTotals payments={loan.loan_payments || []} />
                                     <Table>
                                         <TableHeader>
                                             <TableRow className="bg-stone-50">
                                                 <TableHead>Transaction Date</TableHead>
                                                 <TableHead>Type</TableHead>
                                                 <TableHead>Amount</TableHead>
+                                                <TableHead>Split</TableHead>
                                                 <TableHead>Method</TableHead>
                                                 <TableHead>Status</TableHead>
                                             </TableRow>
@@ -487,6 +492,7 @@ function LoanDetail() {
                                                         </Badge>
                                                     </TableCell>
                                                     <TableCell className="font-semibold">{formatCurrency(t.amount)}</TableCell>
+                                                    <TableCell>{t.type === 'Repayment' ? <PaymentSplit allocation={t.allocation} /> : null}</TableCell>
                                                     <TableCell>{t.payment_method || t.method || 'N/A'}</TableCell>
                                                     <TableCell>
                                                         {t.status === "Reversed" ? (
@@ -503,7 +509,7 @@ function LoanDetail() {
                                             ))}
                                             {paginatedTransactions.length === 0 && (
                                                 <TableRow>
-                                                    <TableCell colSpan={5} className="text-center h-24 text-muted-foreground">
+                                                    <TableCell colSpan={6} className="text-center h-24 text-muted-foreground">
                                                         No transactions found
                                                     </TableCell>
                                                 </TableRow>

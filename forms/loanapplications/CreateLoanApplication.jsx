@@ -109,11 +109,22 @@ export function CreateLoanApplication({ onSuccess, memberPath }) {
                     {availableProducts.map((product) => (
                       <option key={product?.reference} value={product?.name}>
                         {product?.name} - {product?.interest_method} ({product?.interest_rate}% p.a) {product?.processing_fee}% processing fee
+                        {product?.insurance_enabled ? ` · loan insurance${product?.insurance_provider ? ` (${product.insurance_provider})` : ""}` : ""}
                       </option>
                     ))}
                   </select>
                 )}
               </Field>
+              {(() => {
+                const p = availableProducts.find((x) => x.name === values.product);
+                if (!p?.insurance_enabled) return null;
+                return (
+                  <p className="text-xs text-sky-700">
+                    This loan carries loan insurance{p.insurance_provider ? ` (${p.insurance_provider})` : ""}. The premium is
+                    added to your instalments and shown in the repayment schedule once you apply.
+                  </p>
+                );
+              })()}
             </div>
 
             {/* Amount */}

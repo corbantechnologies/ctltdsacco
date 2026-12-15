@@ -36,11 +36,13 @@ export function CreateLoanApplication({ onSuccess, memberPath }) {
         calculation_mode: "",
         term_months: "",
         monthly_payment: "",
+        net_pay: "",
       }}
       onSubmit={async (values, { setSubmitting }) => {
         try {
           // Clean payload based on calculation mode
           const payload = { ...values };
+          if (payload.net_pay === "") payload.net_pay = null;
           if (values.calculation_mode === "fixed_term") {
             payload.monthly_payment = null;
           } else if (values.calculation_mode === "fixed_payment") {
@@ -108,7 +110,7 @@ export function CreateLoanApplication({ onSuccess, memberPath }) {
                     </option>
                     {availableProducts.map((product) => (
                       <option key={product?.reference} value={product?.name}>
-                        {product?.name} - {product?.interest_method} ({product?.interest_rate}% p.a) {product?.processing_fee}% processing fee
+                        {product?.name} - {product?.interest_method} ({product?.interest_rate_per_month ? `${product?.interest_rate}% a month` : `${product?.interest_rate}% p.a`}{product?.repayment_structure === "Single Payment" ? ", one payment at the end" : ""}) {product?.processing_fee}% processing fee
                         {product?.insurance_enabled ? ` · loan insurance${product?.insurance_provider ? ` (${product.insurance_provider})` : ""}` : ""}
                       </option>
                     ))}
@@ -117,12 +119,24 @@ export function CreateLoanApplication({ onSuccess, memberPath }) {
               </Field>
               {(() => {
                 const p = availableProducts.find((x) => x.name === values.product);
-                if (!p?.insurance_enabled) return null;
+                if (!p) return null;
                 return (
-                  <p className="text-xs text-sky-700">
-                    This loan carries loan insurance{p.insurance_provider ? ` (${p.insurance_provider})` : ""}. The premium is
-                    added to your instalments and shown in the repayment schedule once you apply.
-                  </p>
+                  <>
+                    {p.repayment_structure === "Single Payment" && (
+                      <p className="text-xs text-stone-600">
+                        You repay this loan in one payment at the end of the term, including the interest. Choose a fixed term.
+                      </p>
+                    )}
+                    {p.recovery_mode && p.recovery_mode !== "Direct" && (
+                      <p className="text-xs text-stone-600">Repaid through {p.recovery_mode.toLowerCase()} deductions.</p>
+                    )}
+                    {p.insurance_enabled && (
+                      <p className="text-xs text-sky-700">
+                        This loan carries loan insurance{p.insurance_provider ? ` (${p.insurance_provider})` : ""}. The premium is
+                        added to your instalments and shown in the repayment schedule once you apply.
+                      </p>
+                    )}
+                  </>
                 );
               })()}
             </div>
@@ -212,6 +226,20 @@ export function CreateLoanApplication({ onSuccess, memberPath }) {
                 }}
               </Field>
             </div>
+
+            {/* Net pay, for products that check ability to pay */}
+            {availableProducts.find((x) => x.name === values.product)?.rule_net_pay_enabled && (
+              <div className="space-y-2 md:col-span-2">
+                <Label htmlFor="net_pay" className="text-sm">
+                  Monthly net pay (KES)
+                </Label>
+                <Field type="number" id="net_pay" name="net_pay" as={Input} placeholder="Take-home pay on your payslip" className="h-11" required />
+                <p className="text-xs text-stone-500">
+                  The instalment can be at most{" "}
+                  {Number(availableProducts.find((x) => x.name === values.product)?.max_instalment_percent_of_net_pay || 0)}% of your net pay.
+                </p>
+              </div>
+            )}
 
             {/* Conditional: Term Months */}
             {values.calculation_mode === "fixed_term" && (

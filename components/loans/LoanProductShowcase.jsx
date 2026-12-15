@@ -64,7 +64,7 @@ export function LoanProductShowcase({ showTitle = true }) {
                 <div className="space-y-0.5">
                   <p className="text-[9px] uppercase tracking-wider font-semibold text-stone-400">Interest Rate</p>
                   <p className="text-xs font-semibold text-stone-900">
-                    {product.interest_rate}% <span className="text-[10px] text-stone-500 font-normal">/ yr</span>
+                    {product.interest_rate}% <span className="text-[10px] text-stone-500 font-normal">{product.interest_rate_per_month ? "/ month" : "/ yr"}</span>
                   </p>
                 </div>
                 <div className="space-y-0.5">

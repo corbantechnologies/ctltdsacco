@@ -53,6 +53,7 @@ import CreateWithdrawal from "@/forms/savingswithdrawals/CreateWithdrawal";
 import toast from "react-hot-toast";
 import { SACCO_CONFIG } from "@/lib/sacco-config";
 
+import StatTiles from "@/components/general/StatTiles";
 const PersonalSavingDetailSkeleton = () => (
   <div className="w-full space-y-6 animate-pulse">
     <div className="h-4 w-48 bg-stone-200 rounded" />
@@ -341,63 +342,14 @@ function SavingsDetail() {
         </div>
 
         {/* 4 Stat Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="bg-white border-stone-200 shadow-sm hover:shadow-sm transition-shadow">
-            <CardContent className="p-5 flex items-center justify-between">
-              <div>
-                <p className="text-xs font-medium text-stone-500 uppercase tracking-wider">Available Balance</p>
-                <p className="text-lg sm:text-xl xl:text-2xl font-semibold text-stone-900 mt-1 break-words">
-                  {formatCurrency(saving.balance)}
-                </p>
-              </div>
-              <div className="h-11 w-11 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
-                <Wallet className="h-5 w-5" />
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-white border-stone-200 shadow-sm hover:shadow-sm transition-shadow">
-            <CardContent className="p-5 flex items-center justify-between">
-              <div>
-                <p className="text-xs font-medium text-stone-500 uppercase tracking-wider">Total Deposited</p>
-                <p className="text-lg sm:text-xl xl:text-2xl font-semibold text-emerald-600 mt-1 break-words">
-                  {formatCurrency(stats.totalDeposits)}
-                </p>
-              </div>
-              <div className="h-11 w-11 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
-                <ArrowDownLeft className="h-5 w-5" />
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-white border-stone-200 shadow-sm hover:shadow-sm transition-shadow">
-            <CardContent className="p-5 flex items-center justify-between">
-              <div>
-                <p className="text-xs font-medium text-stone-500 uppercase tracking-wider">Total Withdrawals</p>
-                <p className="text-lg sm:text-xl xl:text-2xl font-semibold text-stone-700 mt-1 break-words">
-                  {formatCurrency(stats.totalWithdrawals)}
-                </p>
-              </div>
-              <div className="h-11 w-11 rounded-lg bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600">
-                <ArrowUpRight className="h-5 w-5" />
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-white border-stone-200 shadow-sm hover:shadow-sm transition-shadow">
-            <CardContent className="p-5 flex items-center justify-between">
-              <div>
-                <p className="text-xs font-medium text-stone-500 uppercase tracking-wider">Interest Rate</p>
-                <p className="text-lg sm:text-xl xl:text-2xl font-semibold text-stone-900 mt-1 break-words">
-                  {saving.account_type_details?.interest_rate ? `${saving.account_type_details.interest_rate}% p.a` : "N/A"}
-                </p>
-              </div>
-              <div className="h-11 w-11 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
-                <Percent className="h-5 w-5" />
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        <StatTiles
+          tiles={[
+            { label: "Available Balance", value: formatCurrency(saving.balance) },
+            { label: "Total Deposited", value: formatCurrency(stats.totalDeposits), tone: "good" },
+            { label: "Total Withdrawals", value: formatCurrency(stats.totalWithdrawals) },
+            { label: "Interest Rate", value: saving.account_type_details?.interest_rate ? `${saving.account_type_details.interest_rate}% p.a` : "N/A" },
+          ]}
+        />
 
         {/* Tab Navigation Controls */}
         <div className="flex border-b border-stone-200 gap-4 sm:gap-6 overflow-x-auto max-w-full whitespace-nowrap">

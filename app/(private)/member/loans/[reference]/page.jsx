@@ -223,16 +223,13 @@ function LoanDetail() {
                                     {/* Outstanding Balance */}
                                     <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-stone-50/40 transition-colors">
                                         <div className="flex items-center gap-3.5">
-                                            <div className="p-2.5 rounded-lg bg-orange-50 text-[var(--accent)] shrink-0">
-                                                <TrendingDown className="h-5 w-5" />
-                                            </div>
                                             <div>
                                                 <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">Outstanding Balance</p>
                                                 <p className="text-xs text-muted-foreground">Remaining balance including accrued interest</p>
                                             </div>
                                         </div>
-                                        <div className="text-left sm:text-right pl-12 sm:pl-0">
-                                            <p className="text-lg sm:text-xl xl:text-2xl font-semibold break-words text-[var(--accent)]">{formatCurrency(loan.outstanding_balance)}</p>
+                                        <div className="text-left sm:text-right">
+                                            <p className="text-base font-semibold break-words text-[var(--accent)]">{formatCurrency(loan.outstanding_balance)}</p>
                                             <p className="text-[11px] text-muted-foreground">Current total owed</p>
                                             {insuranceOwed > 0 && (
                                                 <p className="text-[11px] text-sky-700">+ Loan insurance {formatCurrency(insuranceOwed)} (paid {formatCurrency(loan.insurance_paid)} of {formatCurrency(loan.total_insurance)})</p>
@@ -243,9 +240,6 @@ function LoanDetail() {
                                     {/* Outstanding Principal */}
                                     <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-stone-50/40 transition-colors">
                                         <div className="flex items-center gap-3.5">
-                                            <div className="p-2.5 rounded-lg bg-emerald-50 text-emerald-600 shrink-0">
-                                                <Banknote className="h-5 w-5" />
-                                            </div>
                                             <div>
                                                 <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">Outstanding Principal</p>
                                                 <p className="text-xs text-muted-foreground">
@@ -255,8 +249,8 @@ function LoanDetail() {
                                                 </p>
                                             </div>
                                         </div>
-                                        <div className="text-left sm:text-right pl-12 sm:pl-0">
-                                            <p className="text-lg sm:text-xl xl:text-2xl font-semibold break-words text-green-700">
+                                        <div className="text-left sm:text-right">
+                                            <p className="text-base font-semibold break-words text-green-700">
                                                 {formatCurrency(loan.outstanding_principal ?? (parseFloat(loan.principal || 0) - parseFloat(loan.total_principal_paid || 0)))}
                                             </p>
                                             <p className="text-[11px] text-muted-foreground">Principal remaining to repay</p>
@@ -266,9 +260,6 @@ function LoanDetail() {
                                     {/* Interest Accrued */}
                                     <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-stone-50/40 transition-colors">
                                         <div className="flex items-center gap-3.5">
-                                            <div className="p-2.5 rounded-lg bg-amber-50 text-amber-600 shrink-0">
-                                                <Calendar className="h-5 w-5" />
-                                            </div>
                                             <div>
                                                 <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">Interest Accrued</p>
                                                 <p className="text-xs text-muted-foreground">
@@ -277,8 +268,8 @@ function LoanDetail() {
                                                 </p>
                                             </div>
                                         </div>
-                                        <div className="text-left sm:text-right pl-12 sm:pl-0">
-                                            <p className="text-lg sm:text-xl xl:text-2xl font-semibold break-words text-stone-900">{formatCurrency(loan.total_interest_accrued)}</p>
+                                        <div className="text-left sm:text-right">
+                                            <p className="text-base font-semibold break-words text-stone-900">{formatCurrency(loan.total_interest_accrued)}</p>
                                             <p className="text-[11px] text-muted-foreground">Total interest charged</p>
                                         </div>
                                     </div>
@@ -286,16 +277,13 @@ function LoanDetail() {
                                     {/* Total Loan Amount */}
                                     <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-stone-50/40 transition-colors">
                                         <div className="flex items-center gap-3.5">
-                                            <div className="p-2.5 rounded-lg bg-emerald-50 text-[var(--primary)] shrink-0">
-                                                <History className="h-5 w-5" />
-                                            </div>
                                             <div>
                                                 <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">Total Loan Amount</p>
                                                 <p className="text-xs text-muted-foreground">Full lifetime loan sum (Principal + Interest)</p>
                                             </div>
                                         </div>
-                                        <div className="text-left sm:text-right pl-12 sm:pl-0">
-                                            <p className="text-lg sm:text-xl xl:text-2xl font-semibold break-words text-[var(--primary)]">{formatCurrency(loan.total_loan_amount)}</p>
+                                        <div className="text-left sm:text-right">
+                                            <p className="text-base font-semibold break-words text-[var(--primary)]">{formatCurrency(loan.total_loan_amount)}</p>
                                             <p className="text-[11px] text-muted-foreground">Total loan commitment</p>
                                         </div>
                                     </div>
@@ -303,16 +291,13 @@ function LoanDetail() {
                                     {/* Pending Fees */}
                                     <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-stone-50/40 transition-colors">
                                         <div className="flex items-center gap-3.5">
-                                            <div className="p-2.5 rounded-lg bg-red-50 text-red-600 shrink-0">
-                                                <Banknote className="h-5 w-5" />
-                                            </div>
                                             <div>
                                                 <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">Pending Fees</p>
                                                 <p className="text-xs text-muted-foreground">Processing and administrative fee balances</p>
                                             </div>
                                         </div>
-                                        <div className="text-left sm:text-right pl-12 sm:pl-0">
-                                            <p className="text-lg sm:text-xl xl:text-2xl font-semibold break-words text-red-600">
+                                        <div className="text-left sm:text-right">
+                                            <p className="text-base font-semibold break-words text-red-600">
                                                 {formatCurrency((loan?.processing_fees || []).filter(f => f.status === 'Pending').reduce((acc, f) => acc + (parseFloat(f.amount) || 0) - (parseFloat(f.amount_paid) || 0), 0))}
                                             </p>
                                             <p className="text-[11px] text-muted-foreground">Outstanding fee amount</p>

@@ -22,6 +22,7 @@ import SavingsCard from "@/components/members/dashboard/SavingsCard";
 import LoanCard from "@/components/members/dashboard/LoanCard";
 import { useFetchMemberSummary } from "@/hooks/summary/actions";
 import MemberFinancialSummary from "@/components/members/dashboard/MemberFinancialSummary";
+import StatTiles from "@/components/general/StatTiles";
 
 const MemberDashboardSkeleton = () => (
   <div className="w-full space-y-8 animate-pulse">
@@ -127,123 +128,28 @@ function MemberDashboard() {
         </div>
       </div>
 
-      {/* Quick Action Ribbon */}
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
-        <Link href="/member/loan-applications" className="group">
-          <div className="flex h-full items-center gap-3 p-3.5 bg-white border border-stone-100 rounded-lg shadow-xs hover:border-[var(--primary)] hover:shadow-sm transition-all">
-            <div className="shrink-0 p-2.5 rounded-lg bg-amber-50 text-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-white transition-colors">
-              <Plus className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold text-stone-900 group-hover:text-[var(--primary)] transition-colors">Apply for Loan</p>
-              <p className="text-[10px] text-stone-400">Borrow against savings</p>
-            </div>
-          </div>
-        </Link>
-
-        <Link href={primaryLoanHref} className="group">
-          <div className="flex h-full items-center gap-3 p-3.5 bg-white border border-stone-100 rounded-lg shadow-xs hover:border-orange-500 hover:shadow-sm transition-all">
-            <div className="shrink-0 p-2.5 rounded-lg bg-orange-50 text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-colors">
-              <CreditCard className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold text-stone-900 group-hover:text-orange-600 transition-colors">My Loans</p>
-              <p className="text-[10px] text-stone-400">View balances & terms</p>
-            </div>
-          </div>
-        </Link>
-
-        <Link href="/member/savings" className="group">
-          <div className="flex h-full items-center gap-3 p-3.5 bg-white border border-stone-100 rounded-lg shadow-xs hover:border-emerald-500 hover:shadow-sm transition-all">
-            <div className="shrink-0 p-2.5 rounded-lg bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-              <PiggyBank className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold text-stone-900 group-hover:text-emerald-600 transition-colors">My Savings</p>
-              <p className="text-[10px] text-stone-400">View deposits & statement</p>
-            </div>
-          </div>
-        </Link>
-
-        <Link href="/member/guarantorprofile" className="group">
-          <div className="flex h-full items-center gap-3 p-3.5 bg-white border border-stone-100 rounded-lg shadow-xs hover:border-blue-500 hover:shadow-sm transition-all">
-            <div className="shrink-0 p-2.5 rounded-lg bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold text-stone-900 group-hover:text-blue-600 transition-colors">Guarantor Profile</p>
-              <p className="text-[10px] text-stone-400">Requests & capacity</p>
-            </div>
-          </div>
-        </Link>
+      {/* Quick links */}
+      <div className="flex flex-wrap gap-2 text-sm">
+        {[
+          { href: "/member/loan-applications", label: "Apply for loan", Icon: Plus },
+          { href: primaryLoanHref, label: "My loans", Icon: CreditCard },
+          { href: "/member/savings", label: "My savings", Icon: PiggyBank },
+          { href: "/member/guarantorprofile", label: "Guarantor profile", Icon: ShieldCheck },
+        ].map(({ href, label, Icon }) => (
+          <Link key={label} href={href} className="inline-flex items-center gap-1.5 rounded-md border border-stone-200 bg-white px-3 py-1.5 text-stone-700 hover:border-stone-400 hover:text-stone-900">
+            <Icon className="h-4 w-4" /> {label}
+          </Link>
+        ))}
       </div>
 
-      {/* Financial Net Standing Grid */}
-      <div className="grid gap-4 md:gap-6 xl:grid-cols-3">
-        <Card className="border-none shadow-sm bg-white overflow-hidden relative">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-[var(--primary)]" />
-          <CardHeader className="flex flex-row items-center justify-between pb-2 pt-5">
-            <CardTitle className="text-xs font-semibold uppercase tracking-wider text-stone-400">
-              Total Savings Portfolio
-            </CardTitle>
-            <div className="p-2 bg-amber-50 rounded-lg">
-              <PiggyBank className="h-4 w-4 text-[var(--primary)]" />
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-1">
-            <div className="text-lg sm:text-xl xl:text-2xl font-semibold tracking-tight text-stone-900 tabular-nums break-words">
-              {formatCurrency(totalSavings)}
-            </div>
-            <p className="text-xs text-stone-500 font-medium">
-              Across <span className="font-semibold text-stone-700">{member?.savings?.length || 0}</span> active accounts
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-none shadow-sm bg-white overflow-hidden relative">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-orange-500" />
-          <CardHeader className="flex flex-row items-center justify-between pb-2 pt-5">
-            <CardTitle className="text-xs font-semibold uppercase tracking-wider text-stone-400">
-              Outstanding Loan Balance
-            </CardTitle>
-            <div className="p-2 bg-orange-50 rounded-lg">
-              <CreditCard className="h-4 w-4 text-orange-500" />
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-1">
-            <div className="text-lg sm:text-xl xl:text-2xl font-semibold tracking-tight text-stone-900 tabular-nums break-words">
-              {formatCurrency(totalOutstandingLoan)}
-            </div>
-            <p className="text-xs text-stone-500 font-medium">
-              {activeLoansCount > 0 ? (
-                <span className="text-amber-600 font-semibold">{activeLoansCount} Active Loan{activeLoansCount !== 1 ? 's' : ''} in Repayment</span>
-              ) : (
-                <span className="text-emerald-600 font-semibold">Zero Debt / In Good Standing ✓</span>
-              )}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-none shadow-sm bg-white overflow-hidden relative">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-blue-500" />
-          <CardHeader className="flex flex-row items-center justify-between pb-2 pt-5">
-            <CardTitle className="text-xs font-semibold uppercase tracking-wider text-stone-400">
-              Guarantor Capacity
-            </CardTitle>
-            <div className="p-2 bg-blue-50 rounded-lg">
-              <ShieldCheck className="h-4 w-4 text-blue-500" />
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-1">
-            <div className="text-lg sm:text-xl xl:text-2xl font-semibold tracking-tight text-stone-900 tabular-nums break-words">
-              {formatCurrency(availableGuarantorAmount)}
-            </div>
-            <p className="text-xs text-stone-500 font-medium">
-              Available to guarantee peers
-            </p>
-          </CardContent>
-        </Card>
-      </div>
+      {/* Key figures */}
+      <StatTiles
+        tiles={[
+          { label: "Savings", value: `${formatCurrency(totalSavings)} in ${member?.savings?.length || 0} accounts`, href: "/member/savings" },
+          { label: "Loans owed", value: activeLoansCount > 0 ? `${formatCurrency(totalOutstandingLoan)} · ${activeLoansCount} active` : formatCurrency(totalOutstandingLoan), tone: activeLoansCount > 0 ? "warn" : "good", href: primaryLoanHref },
+          { label: "Can guarantee", value: formatCurrency(availableGuarantorAmount), href: "/member/guarantorprofile" },
+        ]}
+      />
 
       {/* Breakdown: Savings & Active Loans */}
       <div className="grid gap-6 xl:grid-cols-5">

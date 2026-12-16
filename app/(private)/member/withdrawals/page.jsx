@@ -99,13 +99,18 @@ function WithdrawalsPage() {
                     <p className="text-xs text-stone-500">{a.account_number}</p>
                     <p className="text-sm text-stone-700 mt-1">Balance {formatKES(a.balance)}</p>
                   </div>
-                  <Button
-                    size="sm"
-                    onClick={() => setAccount(a)}
-                    className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white shrink-0"
-                  >
-                    <ArrowDownCircle className="h-4 w-4 mr-1" /> Withdraw
-                  </Button>
+                  {a.account_type_details?.is_withdrawable === false ? (
+                    // The SACCO set this saving type as not withdrawable (e.g. share capital).
+                    <span className="shrink-0 rounded bg-stone-100 px-2 py-1 text-xs text-stone-500">Not withdrawable</span>
+                  ) : (
+                    <Button
+                      size="sm"
+                      onClick={() => setAccount(a)}
+                      className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white shrink-0"
+                    >
+                      <ArrowDownCircle className="h-4 w-4 mr-1" /> Withdraw
+                    </Button>
+                  )}
                 </div>
               ))}
             </div>

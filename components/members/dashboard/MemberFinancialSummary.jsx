@@ -216,7 +216,7 @@ function SummaryTabContent({ data, type, emptyMessage }) {
     if (type === "loans")
       return `${account.product} - ${account.account_number}`;
     if (type === "fees")
-      return `${account.fee_type} - ${account.account_number}`;
+      return `${account.fee_type}${account.frequency === "monthly" ? " (monthly)" : ""} - ${account.account_number}`;
     return account.account_number;
   };
 
@@ -358,11 +358,16 @@ function SummaryTabContent({ data, type, emptyMessage }) {
             </div>
             <div className="bg-secondary/30 p-5 rounded-lg border">
               <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
-                Target Amount
+                {selectedAccount.frequency === "monthly" ? "Monthly Fee" : "Target Amount"}
               </p>
               <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words">
                 {formatCurrency(selectedAccount.totals?.target_amount || 0)}
               </p>
+              {selectedAccount.frequency === "monthly" && (
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Charged this year: {formatCurrency(selectedAccount.totals?.total_charged_yearly || 0)}
+                </p>
+              )}
             </div>
             <div className="bg-secondary/30 p-5 rounded-lg border">
               <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
@@ -414,6 +419,10 @@ function SummaryTabContent({ data, type, emptyMessage }) {
                     <TableHead className="text-right text-blue-600">Disbursed</TableHead>
                     <TableHead className="text-right text-green-600">Paid</TableHead>
                   </>
+                )}
+
+                {type === "fees" && selectedAccount.frequency === "monthly" && (
+                  <TableHead className="text-right text-red-600">Charged</TableHead>
                 )}
 
                 {type === "fees" && (
@@ -469,6 +478,16 @@ function SummaryTabContent({ data, type, emptyMessage }) {
                         )}
                       </TableCell>
                     </>
+                  )}
+
+                  {type === "fees" && selectedAccount.frequency === "monthly" && (
+                    <TableCell className="text-right font-medium">
+                      {Number(month.charged) > 0 ? (
+                        <span className="text-red-700">+{formatCurrency(month.charged)}</span>
+                      ) : (
+                        "-"
+                      )}
+                    </TableCell>
                   )}
 
                   {type === "fees" && (

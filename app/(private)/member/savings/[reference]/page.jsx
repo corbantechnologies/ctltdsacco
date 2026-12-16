@@ -328,7 +328,7 @@ function SavingsDetail() {
                   <ArrowDownLeft className="h-4 w-4 mr-2" /> Make Deposit
                 </Button>
               )}
-              {SACCO_CONFIG.enableWithdrawals && saving.is_active && (
+              {SACCO_CONFIG.enableWithdrawals && saving.is_active && saving.account_type_details?.is_withdrawable !== false && (
                 <Button
                   className="bg-white/10 hover:bg-white/20 text-white border border-white/30 w-full sm:w-auto text-sm"
                   onClick={() => setWithdrawModalOpen(true)}

@@ -13,7 +13,7 @@ const LoanCard = ({ loan, memberPath = "member" }) => {
       <div className="flex flex-col space-y-3 p-4 border border-stone-100 bg-white rounded hover:shadow-sm transition-shadow cursor-pointer mb-2">
         <div className="flex justify-between items-center">
           <span className="font-medium text-sm text-stone-900">
-            {loan.product} Loan
+            {/loan$/i.test(String(loan.product || "").trim()) ? loan.product : `${loan.product} Loan`}
           </span>
           <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 uppercase tracking-wide border border-emerald-100/50">
             {loan.status}

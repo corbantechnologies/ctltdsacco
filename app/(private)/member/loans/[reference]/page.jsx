@@ -158,7 +158,7 @@ function LoanDetail() {
                             <BreadcrumbLink href="/member/loans">Loans</BreadcrumbLink>
                         </BreadcrumbItem>
                         <BreadcrumbSeparator />
-                        <BreadcrumbPage>{loan.product} Loan</BreadcrumbPage>
+                        <BreadcrumbPage>{/loan$/i.test(String(loan.product || "").trim()) ? loan.product : `${loan.product} Loan`}</BreadcrumbPage>
                     </BreadcrumbList>
                 </Breadcrumb>
 
@@ -166,7 +166,7 @@ function LoanDetail() {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <div className="flex items-center gap-3 mb-1">
-                            <h1 className="text-xl font-semibold text-stone-900">{loan.product} Loan</h1>
+                            <h1 className="text-xl font-semibold text-stone-900">{/loan$/i.test(String(loan.product || "").trim()) ? loan.product : `${loan.product} Loan`}</h1>
                             <Badge
                                 variant={loan.status === 'Active' ? 'default' : 'secondary'}
                                 className={loan.status === 'Active' ? 'bg-[var(--primary)] text-white' : ''}

@@ -149,7 +149,7 @@ function LoansPage() {
                                     <span className="font-semibold text-stone-900">{formatCurrency(totalBalance)}</span>
                                 </p>
                             </div>
-                            <Button asChild className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white w-full sm:w-auto">
+                            <Button asChild size="sm" className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white w-fit">
                                 <Link href="/member/loan-applications" className="flex items-center justify-center gap-2">
                                     <PlusCircle className="h-4 w-4" /> Apply for Loan
                                 </Link>

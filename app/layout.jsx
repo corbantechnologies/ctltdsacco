@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import TanstackQueryProvider from "@/providers/TanstackQueryProvider";
 import NextAuthProvider from "@/providers/NextAuthProvider";
 
-import { Toaster } from "react-hot-toast";
+import AppToaster from "@/components/general/AppToaster";
 import { Theme } from "@radix-ui/themes";
 import { loadSaccoSettings, getSaccoConfig } from "@/lib/sacco-settings-server";
 import { PORTAL_LABEL, displayShortName, describe } from "@/lib/sacco-config";
@@ -53,7 +53,7 @@ export default async function RootLayout({ children }) {
       <body>
         <SaccoSettingsProvider settings={settings}>
         
-          <Toaster position="top-center" />
+          <AppToaster />
           <NextAuthProvider>
             <TanstackQueryProvider>
               <Theme>{children}</Theme>

@@ -1,5 +1,6 @@
 "use client";
 
+import StatTiles from "@/components/general/StatTiles";
 import { useState } from "react";
 import { useFetchGuarantorProfile } from "@/hooks/guarantors/actions";
 import MemberLoadingSpinner from "@/components/general/MemberLoadingSpinner";
@@ -136,17 +137,17 @@ const GuarantorProfileSkeleton = () => (
     {
       label: "Available Limit",
       value: formatCurrency(profile.available_amount),
-      color: "text-green-600",
+      tone: "good",
     },
     {
       label: "Committed Amount",
       value: formatCurrency(profile.committed_amount),
-      color: "text-blue-600",
+      tone: "accent",
     },
     {
       label: "Active Guarantees",
       value: `${profile.active_guarantees_count} / ${profile.max_active_guarantees}`,
-      color: "text-stone-900",
+
     },
   ];
 
@@ -175,23 +176,7 @@ const GuarantorProfileSkeleton = () => (
         </p>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid gap-4 md:grid-cols-3">
-        {stats.map((stat, index) => (
-          <Card key={index}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                {stat.label}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className={`text-xl font-semibold ${stat.color}`}>
-                {stat.value}
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      <StatTiles tiles={stats} />
 
       {/* Requests Table */}
       <Card>
@@ -401,7 +386,7 @@ const GuarantorProfileSkeleton = () => (
                         </CardTitle>
                       </CardHeader>
                       <CardContent className="p-0">
-                        <div className="max-h-[300px] overflow-y-auto">
+                        <div className="overflow-x-auto">
                           <Table>
                             <TableHeader>
                               <TableRow className="bg-stone-50/50">

@@ -34,6 +34,7 @@ import { Plus, X } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
 import { CreateLoanApplication } from "@/forms/loanapplications/CreateLoanApplication";
 import { LoanProductShowcase } from "@/components/loans/LoanProductShowcase";
+import { LoanEligibilityCard } from "@/components/loans/LoanEligibilityCard";
 
 const TableSkeleton = ({ rows = 5, cols = 5 }) => {
   return (
@@ -196,7 +197,8 @@ export default function LoanApplications() {
             </Card>
           </div>
 
-          <div className="lg:col-span-1">
+          <div className="space-y-4 lg:col-span-1">
+            <LoanEligibilityCard />
             <LoanProductShowcase />
           </div>
         </div>

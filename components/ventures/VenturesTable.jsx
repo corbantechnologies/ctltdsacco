@@ -66,7 +66,7 @@ function VenturesTable({ ventures, isLoading, route }) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-xl text-[#067a46]">
+          <CardTitle className="text-base text-[#067a46]">
             Venture Accounts
           </CardTitle>
         </CardHeader>
@@ -80,7 +80,7 @@ function VenturesTable({ ventures, isLoading, route }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl text-[#067a46]">
+        <CardTitle className="text-base text-[#067a46]">
           Venture Accounts
         </CardTitle>
       </CardHeader>

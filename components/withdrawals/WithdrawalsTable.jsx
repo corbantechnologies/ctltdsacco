@@ -153,7 +153,7 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
       {/* Filter Section */}
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle className="text-lg font-semibold ">
+          <CardTitle className="text-base font-semibold ">
             Filter Withdrawal Requests
           </CardTitle>
         </CardHeader>

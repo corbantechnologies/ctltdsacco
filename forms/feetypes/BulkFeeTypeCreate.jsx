@@ -74,7 +74,7 @@ function BulkFeeTypeCreate({ onBatchSuccess }) {
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-xl font-semibold text-[var(--accent)]">Batch Create Fee Types</h2>
+                    <h2 className="text-base font-semibold text-[var(--accent)]">Batch Create Fee Types</h2>
                     <p className="text-sm text-stone-500">Define multiple SACCO fees (Registration, Account Opening, etc.) in one go.</p>
                 </div>
                 <Button

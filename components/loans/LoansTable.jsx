@@ -81,7 +81,7 @@ function LoansTable({ loans, isLoading, route }) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-xl text-[var(--primary)]">My Loans</CardTitle>
+          <CardTitle className="text-base text-[var(--primary)]">My Loans</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center text-stone-700">No loans found.</div>
@@ -93,7 +93,7 @@ function LoansTable({ loans, isLoading, route }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl text-[var(--primary)]">My Loans</CardTitle>
+        <CardTitle className="text-base text-[var(--primary)]">My Loans</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">

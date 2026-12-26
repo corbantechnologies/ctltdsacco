@@ -69,7 +69,7 @@ function BulkPaymentAccountUpload({ onBatchSuccess }) {
     return (
         <div className="max-w-3xl mx-auto space-y-8 py-4">
             <div className="text-center space-y-2">
-                <h2 className="text-2xl font-semibold text-[var(--accent)]">Bulk Upload Payment Accounts</h2>
+                <h2 className="text-base font-semibold text-[var(--accent)]">Bulk Upload Payment Accounts</h2>
                 <p className="text-stone-500 text-sm">
                     Import multiple Bank/Cash accounts linking them to GL categories via CSV.
                 </p>

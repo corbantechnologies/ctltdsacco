@@ -293,7 +293,7 @@ function SavingsDetail() {
         <div className="bg-gradient-to-r from-stone-900 via-stone-800 to-emerald-950 rounded-lg p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border border-stone-700/50">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-xl sm:text-xl font-semibold tracking-tight">
+              <h1 className="text-base font-semibold tracking-tight">
                 {saving.account_type}
               </h1>
               <Badge

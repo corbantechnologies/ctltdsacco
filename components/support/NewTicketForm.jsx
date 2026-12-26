@@ -45,7 +45,7 @@ export default function NewTicketForm() {
     <div className="w-full">
       <Link href={SUPPORT_BASE} className="text-sm text-stone-500 hover:underline">&larr; Support</Link>
       <div className="mb-6 mt-1">
-        <h1 className="text-xl font-semibold text-stone-900">{IS_STAFF_PORTAL ? "Raise a ticket" : "Log an issue"}</h1>
+        <h1 className="text-base font-semibold text-stone-900">{IS_STAFF_PORTAL ? "Raise a ticket" : "Log an issue"}</h1>
         <p className="mt-1 max-w-2xl text-sm text-stone-600">
           {IS_STAFF_PORTAL
             ? "For problems with the system. It goes to the Wananchi Mali support team with your SACCO's name, and to your SACCO's support inbox."

@@ -66,7 +66,7 @@ export default function MemberHelpCenter() {
                     <HelpCircle className="w-4 h-4" />
                     Support Center
                 </div>
-                <h1 className="text-xl font-semibold tracking-tight text-stone-900">
+                <h1 className="text-base font-semibold tracking-tight text-stone-900">
                     How can we help you grow?
                 </h1>
                 <p className="text-stone-600 text-lg max-w-2xl mx-auto">
@@ -84,7 +84,7 @@ export default function MemberHelpCenter() {
                                     <link.icon className="w-6 h-6" />
                                 </div>
                                 <div>
-                                    <CardTitle className="text-lg flex items-center justify-between">
+                                    <CardTitle className="text-base flex items-center justify-between">
                                         <span>{link.title}</span>
                                         <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-[var(--primary)]" />
                                     </CardTitle>
@@ -99,7 +99,7 @@ export default function MemberHelpCenter() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* FAQs Section */}
                 <div className="lg:col-span-2 space-y-6">
-                    <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+                    <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
                         <ShieldCheck className="w-6 h-6 text-[var(--primary)]" />
                         Frequently Asked Questions
                     </h2>
@@ -123,7 +123,7 @@ export default function MemberHelpCenter() {
 
                 {/* Contact Sidebar */}
                 <div className="space-y-6">
-                    <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+                    <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
                         <MessageCircle className="w-6 h-6 text-[var(--primary)]" />
                         Contact Us
                     </h2>

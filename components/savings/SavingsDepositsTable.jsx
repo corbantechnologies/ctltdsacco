@@ -193,7 +193,7 @@ function SavingsDepositsTable({ deposits }) {
       {/* Filter Section */}
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle className="text-lg font-semibold text-primary">
+          <CardTitle className="text-base font-semibold text-primary">
             Filter Deposits
           </CardTitle>
         </CardHeader>

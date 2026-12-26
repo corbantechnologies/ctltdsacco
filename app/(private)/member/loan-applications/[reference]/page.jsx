@@ -286,7 +286,7 @@ const LoanApplicationDetailSkeleton = () => (
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-xl font-semibold text-stone-900">
+              <h1 className="text-base font-semibold text-stone-900">
                 {application.product} Application
               </h1>
             </div>
@@ -460,7 +460,7 @@ const LoanApplicationDetailSkeleton = () => (
             {/* Repayment Schedule Projection */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">
+                <CardTitle className="text-base">
                   Projected Repayment Schedule
                 </CardTitle>
                 <CardDescription>
@@ -544,7 +544,7 @@ const LoanApplicationDetailSkeleton = () => (
             {/* Guarantee Status */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg flex items-center gap-2">
+                <CardTitle className="text-base flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5 text-[var(--primary)]" />
                   Coverage Status
                 </CardTitle>
@@ -598,7 +598,7 @@ const LoanApplicationDetailSkeleton = () => (
             {/* Guarantors List */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg flex items-center gap-2">
+                <CardTitle className="text-base flex items-center gap-2">
                   <Users className="h-5 w-5 text-blue-600" />
                   Guarantors
                 </CardTitle>
@@ -648,7 +648,7 @@ const LoanApplicationDetailSkeleton = () => (
             {/* Additional Info */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg flex items-center gap-2">
+                <CardTitle className="text-base flex items-center gap-2">
                   <FileText className="h-5 w-5 text-stone-500" />
                   Notes
                 </CardTitle>
@@ -667,7 +667,7 @@ const LoanApplicationDetailSkeleton = () => (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
             <div className="bg-white rounded shadow-xl w-full max-w-md">
               <div className="flex items-center justify-between p-6 border-b">
-                <h2 className="text-xl font-semibold text-stone-900">
+                <h2 className="text-base font-semibold text-stone-900">
                   Update Application
                 </h2>
                 <Button

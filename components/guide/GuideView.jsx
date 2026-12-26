@@ -124,7 +124,7 @@ export default function GuideView({ markdown }) {
           if (b.type === "h") {
             if (b.level === 1)
               return (
-                <h1 key={idx} className="text-xl font-semibold text-stone-900">
+                <h1 key={idx} className="text-base font-semibold text-stone-900">
                   {b.text}
                 </h1>
               );

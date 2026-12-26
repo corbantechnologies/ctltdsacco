@@ -61,7 +61,7 @@ function SaccoMembersTable({ members }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl ">Members List</CardTitle>
+        <CardTitle className="text-base ">Members List</CardTitle>
       </CardHeader>
       <CardContent>
         {/* Search and Filter Controls */}

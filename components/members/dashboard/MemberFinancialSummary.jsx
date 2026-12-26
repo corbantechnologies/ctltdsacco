@@ -71,7 +71,7 @@ export default function MemberFinancialSummary({ summary, memberNo, summaryYear,
     <Card className="shadow-sm">
       <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <CardTitle className="text-xl">Financial Summary</CardTitle>
+          <CardTitle className="text-base">Financial Summary</CardTitle>
           <CardDescription>
             Yearly breakdown of your financial activities
           </CardDescription>

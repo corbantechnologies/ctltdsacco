@@ -70,7 +70,7 @@ function BulkSavingDepositEditUpload({ onBatchSuccess }) {
     return (
         <div className="max-w-3xl mx-auto space-y-8 py-4">
             <div className="text-center space-y-2">
-                <h2 className="text-2xl font-semibold text-emerald-800">Bulk Edit Deposit Dates (CSV)</h2>
+                <h2 className="text-base font-semibold text-emerald-800">Bulk Edit Deposit Dates (CSV)</h2>
                 <p className="text-stone-500 text-sm max-w-lg mx-auto">
                     Download a prefilled template of existing deposits, edit the transaction dates, and upload to update them in bulk.
                 </p>

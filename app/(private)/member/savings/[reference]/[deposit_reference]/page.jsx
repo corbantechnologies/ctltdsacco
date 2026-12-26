@@ -136,7 +136,7 @@ const PaymentSkeleton = () => (
             >
               <ArrowLeft className="h-4 w-4" />
             </Button>
-            <CardTitle className="text-xl font-semibold text-[var(--primary)]">
+            <CardTitle className="text-base font-semibold text-[var(--primary)]">
               Complete Deposit
             </CardTitle>
           </div>

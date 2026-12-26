@@ -61,7 +61,7 @@ function LoanProductsTable({ loanTypes }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl ">Loan Types</CardTitle>
+        <CardTitle className="text-base ">Loan Types</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Search Filter */}

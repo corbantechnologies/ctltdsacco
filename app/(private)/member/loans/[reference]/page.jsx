@@ -166,7 +166,7 @@ function LoanDetail() {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <div className="flex items-center gap-3 mb-1">
-                            <h1 className="text-xl font-semibold text-stone-900">{/loan$/i.test(String(loan.product || "").trim()) ? loan.product : `${loan.product} Loan`}</h1>
+                            <h1 className="text-base font-semibold text-stone-900">{/loan$/i.test(String(loan.product || "").trim()) ? loan.product : `${loan.product} Loan`}</h1>
                             <Badge
                                 variant={loan.status === 'Active' ? 'default' : 'secondary'}
                                 className={loan.status === 'Active' ? 'bg-[var(--primary)] text-white' : ''}
@@ -309,7 +309,7 @@ function LoanDetail() {
                             {/* Payoff Quote */}
                             <Card className="lg:col-span-5 border-green-200 bg-green-50/30">
                                 <CardHeader className="bg-green-100/60">
-                                    <CardTitle className="text-lg flex items-center gap-2 text-green-800">
+                                    <CardTitle className="text-base flex items-center gap-2 text-green-800">
                                         <Banknote className="h-5 w-5" /> Payoff Quote
                                     </CardTitle>
                                 </CardHeader>

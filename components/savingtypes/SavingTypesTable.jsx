@@ -61,7 +61,7 @@ function SavingTypesTable({ savingTypes }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl ">Savings Types</CardTitle>
+        <CardTitle className="text-base ">Savings Types</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Search Filter */}

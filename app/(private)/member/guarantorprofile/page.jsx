@@ -168,7 +168,7 @@ const GuarantorProfileSkeleton = () => (
   return (
     <div className="space-y-6 mx-auto px-4 py-4">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-stone-900">
+        <h1 className="text-base font-semibold tracking-tight text-stone-900">
           Guarantor Profile
         </h1>
         <p className="text-muted-foreground">

@@ -169,7 +169,7 @@ function SavingsTransactions({ deposits = [], withdrawals = [] }) {
       {/* Filter Section */}
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle className="text-lg font-semibold text-primary">
+          <CardTitle className="text-base font-semibold text-primary">
             Filter Transactions
           </CardTitle>
         </CardHeader>

@@ -41,7 +41,7 @@ const CreateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts }) => {
             >
                 {/* Header */}
                 <div className="flex items-center justify-between p-6 border-b bg-white">
-                    <h2 className="text-xl font-semibold text-stone-900">
+                    <h2 className="text-base font-semibold text-stone-900">
                         Create New GL Account
                     </h2>
                     <Button

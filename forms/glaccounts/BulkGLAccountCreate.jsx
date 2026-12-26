@@ -74,7 +74,7 @@ function BulkGLAccountCreate({ onBatchSuccess }) {
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-xl font-semibold text-stone-900">Bulk Create GL Accounts</h2>
+                    <h2 className="text-base font-semibold text-stone-900">Bulk Create GL Accounts</h2>
                     <p className="text-sm text-stone-500">Add up to 15 accounts manually in one batch.</p>
                 </div>
                 <div className="flex gap-2">

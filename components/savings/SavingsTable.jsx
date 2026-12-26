@@ -67,7 +67,7 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-xl text-primary">My Savings</CardTitle>
+          <CardTitle className="text-base text-primary">My Savings</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center text-stone-700">No savings found.</div>
@@ -79,7 +79,7 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl text-primary">My Savings</CardTitle>
+        <CardTitle className="text-base text-primary">My Savings</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">

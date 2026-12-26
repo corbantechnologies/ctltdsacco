@@ -185,15 +185,12 @@ function LoanDetail() {
                 </div>
 
                 {/* Tabs */}
-                <div className="flex space-x-1 rounded bg-stone-200 p-1 w-fit max-w-full overflow-x-auto">
+                <div className="inline-flex w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-md border border-stone-200 bg-white p-0.5">
                     {['overview', 'schedule', 'transactions'].map((tab) => (
                         <button
                             key={tab}
                             onClick={() => setActiveTab(tab)}
-                            className={`px-4 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-medium rounded transition-all whitespace-nowrap ${activeTab === tab
-                                ? 'bg-white text-[var(--primary)] shadow'
-                                : 'text-stone-600 hover:bg-white/70'
-                                }`}
+                            className={`whitespace-nowrap rounded px-3 py-1 text-[13px] transition-colors ${activeTab === tab ? "bg-stone-900 font-medium text-white" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}
                         >
                             {tab.charAt(0).toUpperCase() + tab.slice(1)}
                         </button>

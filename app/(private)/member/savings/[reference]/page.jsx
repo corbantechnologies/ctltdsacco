@@ -349,24 +349,16 @@ function SavingsDetail() {
         />
 
         {/* Tab Navigation Controls */}
-        <div className="flex border-b border-stone-200 gap-4 sm:gap-6 overflow-x-auto max-w-full whitespace-nowrap">
+        <div className="inline-flex w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-md border border-stone-200 bg-white p-0.5">
           <button
             onClick={() => setActiveTab("overview")}
-            className={`pb-3 text-sm font-semibold transition-all relative ${
-              activeTab === "overview"
-                ? "text-emerald-700 border-b-2 border-emerald-600"
-                : "text-stone-500 hover:text-stone-900"
-            }`}
+            className={`whitespace-nowrap rounded px-3 py-1 text-[13px] transition-colors ${activeTab === "overview" ? "bg-stone-900 font-medium text-white" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}
           >
             Account Details & Rules
           </button>
           <button
             onClick={() => setActiveTab("transactions")}
-            className={`pb-3 text-sm font-semibold transition-all relative ${
-              activeTab === "transactions"
-                ? "text-emerald-700 border-b-2 border-emerald-600"
-                : "text-stone-500 hover:text-stone-900"
-            }`}
+            className={`whitespace-nowrap rounded px-3 py-1 text-[13px] transition-colors ${activeTab === "transactions" ? "bg-stone-900 font-medium text-white" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}
           >
             Transaction History ({filteredTransactions.length})
           </button>

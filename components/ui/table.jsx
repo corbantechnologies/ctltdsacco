@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import TablePager, { usePageSize } from "@/components/general/TablePager"
 
 // One table look across the portal (same as the upload preview): a rounded
 // frame, a light header row, lines between every column, compact rows.
@@ -24,8 +25,35 @@ function TableHeader({ className, ...props }) {
   return <thead data-slot="table-header" className={cn("bg-stone-50 [&_tr]:hover:bg-transparent", className)} {...props} />;
 }
 
-function TableBody({ className, ...props }) {
-  return <tbody data-slot="table-body" className={cn("[&_tr]:border-t [&_tr]:border-stone-100", className)} {...props} />;
+// Tables with more than 10 rows page themselves; rows per page is the
+// reader's choice (see TablePager). Pass paginate={false} to show every row.
+const PAGE_FROM = 10;
+
+function TableBody({ className, children, paginate = true, ...props }) {
+  const rows = React.Children.toArray(children).filter(React.isValidElement);
+  const [pageSize, setPageSize] = usePageSize(25);
+  const [page, setPage] = React.useState(1);
+  const total = rows.length;
+  React.useEffect(() => setPage(1), [total, pageSize]);
+  const cls = cn("[&_tr]:border-t [&_tr]:border-stone-100", className);
+  if (!paginate || total <= PAGE_FROM) {
+    return <tbody data-slot="table-body" className={cls} {...props}>{children}</tbody>;
+  }
+  const pages = pageSize ? Math.max(1, Math.ceil(total / pageSize)) : 1;
+  const current = Math.min(page, pages);
+  const visible = pageSize ? rows.slice((current - 1) * pageSize, current * pageSize) : rows;
+  return (
+    <>
+      <tbody data-slot="table-body" className={cls} {...props}>{visible}</tbody>
+      <tfoot data-slot="table-pager">
+        <tr className="border-t border-stone-200 hover:bg-transparent">
+          <td colSpan={1000} className="bg-white px-3 py-1.5">
+            <TablePager total={total} page={current} pageSize={pageSize} onPage={setPage} onPageSize={setPageSize} />
+          </td>
+        </tr>
+      </tfoot>
+    </>
+  );
 }
 
 function TableFooter({ className, ...props }) {

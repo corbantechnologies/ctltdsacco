@@ -36,10 +36,7 @@ function SavingTypesTable({ savingTypes }) {
   // Pagination logic
   const totalItems = filteredSavingTypes?.length || 0;
   const totalPages = Math.ceil(totalItems / itemsPerPage);
-  const paginatedSavingTypes = filteredSavingTypes?.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
+  const paginatedSavingTypes = filteredSavingTypes;
 
   // Handle page change
   const handlePageChange = (page) => {
@@ -121,48 +118,6 @@ function SavingTypesTable({ savingTypes }) {
           </Table>
         </div>
 
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <div className="flex items-center justify-between mt-4">
-            <div className="text-sm text-stone-500">
-              Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
-              {Math.min(currentPage * itemsPerPage, totalItems)} of {totalItems}{" "}
-              entries
-            </div>
-            <div className="flex items-center gap-2">
-              <Button variant="outline"
-                onClick={() => handlePageChange(currentPage - 1)}
-                disabled={currentPage === 1}
-                className="text-sm disabled:opacity-50"
-                aria-label="Previous page"
-              >
-                Previous
-              </Button>
-              {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-stone-400 text-sm select-none">...</span> : (((page) => (
-                  <Button
-                    key={page}
-                    onClick={() => handlePageChange(page)}
-                    variant={currentPage === page ? "default" : "outline"}
-                    className={`${currentPage === page
-                      ? "bg-[var(--accent)] text-white"
-                      : "border-[var(--accent)]  hover:bg-[var(--accent)] hover:text-white"
-                      } text-sm`}
-                    aria-label={`Go to page ${page}`}
-                  >
-                    {page}
-                  </Button>
-                ))(page)))}
-              <Button variant="outline"
-                onClick={() => handlePageChange(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                className="text-sm disabled:opacity-50"
-                aria-label="Next page"
-              >
-                Next
-              </Button>
-            </div>
-          </div>
-        )}
       </CardContent>
     </Card>
   );

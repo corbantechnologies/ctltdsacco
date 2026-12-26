@@ -126,10 +126,7 @@ function LoanDetail() {
 
     const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage) || 1;
 
-    const paginatedTransactions = filteredTransactions.slice(
-        (currentPage - 1) * itemsPerPage,
-        currentPage * itemsPerPage
-    );
+    const paginatedTransactions = filteredTransactions;
 
     const formatCurrency = (amount) => `KES ${parseFloat(amount || 0).toFixed(2)}`;
     const formatDate = (dateStr) => dateStr ? format(new Date(dateStr.includes("T") ? dateStr : `${dateStr}T00:00:00`), "MMM dd, yyyy") : "N/A";
@@ -503,34 +500,6 @@ function LoanDetail() {
                                     </Table>
                                 </div>
 
-                                {/* Pagination controls */}
-                                {totalPages > 1 && (
-                                    <div className="flex items-center justify-between mt-4 pt-4 border-t border-stone-100">
-                                        <span className="text-xs text-stone-500">
-                                            Showing page {currentPage} of {totalPages} ({filteredTransactions.length} total records)
-                                        </span>
-                                        <div className="flex items-center gap-2">
-                                            <Button
-                                                variant="outline"
-                                                size="sm"
-                                                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                                                disabled={currentPage === 1}
-                                                className="h-8 text-xs"
-                                            >
-                                                Previous
-                                            </Button>
-                                            <Button
-                                                variant="outline"
-                                                size="sm"
-                                                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                                                disabled={currentPage === totalPages}
-                                                className="h-8 text-xs"
-                                            >
-                                                Next
-                                            </Button>
-                                        </div>
-                                    </div>
-                                )}
                             </CardContent>
                         </Card>
                     )}

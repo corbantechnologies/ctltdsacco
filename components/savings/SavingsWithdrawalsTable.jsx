@@ -92,10 +92,7 @@ function SavingsWithdrawalsTable({ withdrawals }) {
   // Pagination logic
   const totalItems = filteredWithdrawals?.length || 0;
   const totalPages = Math.ceil(totalItems / itemsPerPage);
-  const paginatedWithdrawals = filteredWithdrawals?.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
+  const paginatedWithdrawals = filteredWithdrawals;
 
   const handlePageChange = (page) => {
     if (page >= 1 && page <= totalPages) {
@@ -338,45 +335,6 @@ function SavingsWithdrawalsTable({ withdrawals }) {
         </div>
       )}
 
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t">
-          <div className="text-sm text-stone-500">
-            Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
-            {Math.min(currentPage * itemsPerPage, totalItems)} of {totalItems}{" "}
-            entries
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              onClick={() => handlePageChange(currentPage - 1)}
-              disabled={currentPage === 1}
-              className="text-sm disabled:opacity-50"
-            >
-              Previous
-            </Button>
-            {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-stone-400 text-sm select-none">...</span> : (((page) => (
-              <Button
-                key={page}
-                onClick={() => handlePageChange(page)}
-                variant={currentPage === page ? "default" : "outline"}
-                className={`${currentPage === page
-                  ? "bg-primary text-white"
-                  : "border-primary text-primary hover:bg-primary hover:text-white"
-                  } text-sm`}
-              >
-                {page}
-              </Button>
-            ))(page)))}
-            <Button
-              onClick={() => handlePageChange(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              className="text-sm disabled:opacity-50"
-            >
-              Next
-            </Button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

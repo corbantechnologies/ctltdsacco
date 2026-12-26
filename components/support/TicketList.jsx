@@ -1,4 +1,5 @@
 "use client";
+import { TableBody } from "@/components/ui/table";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -129,7 +130,7 @@ export default function TicketList() {
                   <th className="whitespace-nowrap px-3 py-1.5 font-medium">Last update</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <TableBody className="divide-y divide-stone-100">
                 {tickets.map((t) => (
                   <tr key={t.id} className="cursor-pointer hover:bg-stone-50" onClick={() => router.push(`${SUPPORT_BASE}/${t.number}`)}>
                     <td className="whitespace-nowrap px-3 py-1.5 font-mono text-xs">
@@ -152,7 +153,7 @@ export default function TicketList() {
                     <td className="whitespace-nowrap px-3 py-1.5 text-stone-600" title={t.last_activity_at}>{timeAgo(t.last_activity_at)}</td>
                   </tr>
                 ))}
-              </tbody>
+              </TableBody>
             </table>
           </div>
         )}

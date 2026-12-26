@@ -37,6 +37,10 @@ export default function MemberHelpCenter() {
             a: "Once registered by an Admin, you will receive an invitation email. Click the link to set your password. You can then log in using your Member Number."
         },
         {
+            q: "My account says it is locked. What do I do?",
+            a: "After 10 wrong passwords in a row your account is locked for 15 minutes, to stop anyone guessing it. Wait and try again, or use Forgot Password on the sign-in page. If it wasn't you, change your password and tell the SACCO office. New passwords need at least 8 characters with a capital letter, a small letter, a number and a symbol."
+        },
+        {
             q: "How do I apply for a loan?",
             a: "Navigate to the Loans section, select a product, and enter your amount. If your savings don't fully cover the loan, you'll need to invite other members to guarantee you."
         },

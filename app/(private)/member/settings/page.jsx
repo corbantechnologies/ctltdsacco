@@ -32,6 +32,7 @@ import UpdateAccount from "@/forms/member/UpdateAccount";
 import ChangePassword from "@/forms/member/ChangePassword";
 import NextOfKinTable from "@/components/nextofkin/NextOfKinTable";
 import NextOfKinFormDialog from "@/forms/nextofkin/NextOfKinFormDialog";
+import WhatsAppAlertsCard from "@/components/notifications/WhatsAppAlertsCard";
 
 function AccountSettings() {
   const {
@@ -204,6 +205,8 @@ const SettingsSkeleton = () => (
                 </CardContent>
               </Card>
             )}
+
+            <WhatsAppAlertsCard />
 
             {/* Savings Accounts */}
             <Card className="shadow-sm">

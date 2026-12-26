@@ -1,8 +1,9 @@
 "use client"
 
+// Shown as an on/off switch everywhere (user rule 2026-12-26). Same API as
+// before (checked, onCheckedChange, disabled), so existing callers keep working.
 import * as React from "react"
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox"
-import { CheckIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -14,15 +15,13 @@ function Checkbox({
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer border-stone-300 dark:bg-input/30 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:data-[state=checked]:bg-primary data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50",
+        "peer group relative inline-flex !h-5 !w-9 shrink-0 cursor-pointer items-center rounded-full bg-stone-300 transition-colors outline-none data-[state=checked]:bg-primary data-[state=indeterminate]:bg-primary/60 focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:ring-2 aria-invalid:ring-destructive/40 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}>
-      <CheckboxPrimitive.Indicator
-        data-slot="checkbox-indicator"
-        className="grid place-content-center text-current transition-none">
-        <CheckIcon className="size-3.5" />
-      </CheckboxPrimitive.Indicator>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0.5 size-4 rounded-full bg-white shadow-sm transition-transform group-data-[state=checked]:translate-x-4 group-data-[state=indeterminate]:translate-x-2" />
     </CheckboxPrimitive.Root>
   );
 }

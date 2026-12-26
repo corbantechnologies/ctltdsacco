@@ -133,7 +133,7 @@ const SettingsSkeleton = () => (
 
               <div className="flex-1 space-y-4 w-full">
                 <div>
-                  <h1 className="text-xl sm:text-xl font-semibold text-foreground mb-2">
+                  <h1 className="text-base font-semibold text-foreground mb-2">
                     {member?.first_name} {member?.middle_name} {member?.last_name}
                   </h1>
                   <div className="flex flex-wrap items-center gap-4 text-muted-foreground">
@@ -174,7 +174,7 @@ const SettingsSkeleton = () => (
           <div className="lg:col-span-2 space-y-8">
             <Card className="shadow-sm">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-xl">
+                <CardTitle className="flex items-center gap-2 text-base">
                   <User className="h-6 w-6 text-primary" />
                   Personal Information
                 </CardTitle>
@@ -193,7 +193,7 @@ const SettingsSkeleton = () => (
             {hasEmploymentData && (
               <Card className="shadow-sm">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-xl">
+                  <CardTitle className="flex items-center gap-2 text-base">
                     <Building className="h-6 w-6 text-primary" />
                     Employment Details
                   </CardTitle>
@@ -211,7 +211,7 @@ const SettingsSkeleton = () => (
             {/* Savings Accounts */}
             <Card className="shadow-sm">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-xl">
+                <CardTitle className="flex items-center gap-2 text-base">
                   <Wallet className="h-6 w-6 text-primary" />
                   Savings Accounts
                 </CardTitle>
@@ -237,7 +237,7 @@ const SettingsSkeleton = () => (
             {/* Loan Accounts */}
             <Card className="shadow-sm">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-xl">
+                <CardTitle className="flex items-center gap-2 text-base">
                   <CreditCard className="h-6 w-6 text-primary" />
                   Loan Accounts
                 </CardTitle>
@@ -263,7 +263,7 @@ const SettingsSkeleton = () => (
             {/* Next of Kin */}
             <Card className="shadow-sm">
               <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <CardTitle className="flex items-center gap-2 text-xl">
+                <CardTitle className="flex items-center gap-2 text-base">
                   <User className="h-6 w-6 text-primary" />
                   Next of Kin
                   <span className="text-sm font-normal text-muted-foreground ml-2">
@@ -334,7 +334,7 @@ const SettingsSkeleton = () => (
           <div className="space-y-8">
             <Card className="shadow-sm">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-xl">
+                <CardTitle className="flex items-center gap-2 text-base">
                   <Shield className="h-5 w-5 text-primary" />
                   Identification
                 </CardTitle>
@@ -348,7 +348,7 @@ const SettingsSkeleton = () => (
 
             <Card className="shadow-sm">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-xl">
+                <CardTitle className="flex items-center gap-2 text-base">
                   <Clock className="h-5 w-5 text-primary" />
                   Account Timeline
                 </CardTitle>

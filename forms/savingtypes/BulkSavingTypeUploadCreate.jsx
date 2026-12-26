@@ -69,7 +69,7 @@ function BulkSavingTypeUpload({ onBatchSuccess }) {
     return (
         <div className="max-w-3xl mx-auto space-y-8 py-4">
             <div className="text-center space-y-2">
-                <h2 className="text-2xl font-semibold text-emerald-700">Import Savings Products</h2>
+                <h2 className="text-base font-semibold text-emerald-700">Import Savings Products</h2>
                 <p className="text-stone-500 text-sm max-w-lg mx-auto italic font-medium">
                     Scale your SACCO offerings by importing multiple savings products at once.
                 </p>

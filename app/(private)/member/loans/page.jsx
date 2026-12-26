@@ -143,7 +143,7 @@ function LoansPage() {
                     <>
                         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
                             <div>
-                                <h1 className="text-xl font-semibold text-stone-900">My Loans</h1>
+                                <h1 className="text-base font-semibold text-stone-900">My Loans</h1>
                                 <p className="text-sm text-stone-500">
                                     {openLoans.length} open {openLoans.length === 1 ? "loan" : "loans"}, total balance{" "}
                                     <span className="font-semibold text-stone-900">{formatCurrency(totalBalance)}</span>
@@ -167,7 +167,7 @@ function LoansPage() {
                             <CreditCard className="h-8 w-8" />
                         </div>
                         <div className="space-y-1">
-                            <h2 className="text-xl font-semibold text-stone-900">No Loan Accounts</h2>
+                            <h2 className="text-base font-semibold text-stone-900">No Loan Accounts</h2>
                             <p className="text-sm text-stone-500 max-w-md mx-auto">
                                 You do not have a loan account with us yet. You can apply for a loan anytime based on your savings and guarantor standing.
                             </p>

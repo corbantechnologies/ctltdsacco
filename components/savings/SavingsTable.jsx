@@ -47,10 +47,7 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
   // Pagination logic
   const totalItems = filteredSavings?.length || 0;
   const totalPages = Math.ceil(totalItems / itemsPerPage);
-  const paginatedSavings = filteredSavings?.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage,
-  );
+  const paginatedSavings = filteredSavings;
 
   // Handle page change
   const handlePageChange = (page) => {
@@ -67,7 +64,7 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-xl text-primary">My Savings</CardTitle>
+          <CardTitle className="text-base text-primary">My Savings</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center text-stone-700">No savings found.</div>
@@ -79,7 +76,7 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl text-primary">My Savings</CardTitle>
+        <CardTitle className="text-base text-primary">My Savings</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
@@ -176,50 +173,6 @@ function SavingsTable({ savings, isLoading, route = "member" }) {
             </Table>
           </div>
 
-          {/* Pagination */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4">
-            <div className="text-sm text-stone-500">
-              Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
-              {Math.min(currentPage * itemsPerPage, totalItems)} of {totalItems}{" "}
-              entries
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
-                onClick={() => handlePageChange(currentPage - 1)}
-                disabled={currentPage === 1}
-                className="hover:bg-[#067a46] text-sm disabled:opacity-50"
-                aria-label="Previous page"
-              >
-                Previous
-              </Button>
-              {getPageNumbers(currentPage, totalPages).map((page, index) =>
-                page === "..." ? (
-                  <span key={`ellipsis-${index}`} className="px-2 py-1 text-stone-400 text-sm select-none">...</span>
-                ) : (
-                  <Button
-                    key={page}
-                    onClick={() => handlePageChange(page)}
-                    variant={currentPage === page ? "default" : "outline"}
-                    className={`${currentPage === page
-                        ? "bg-primary text-white"
-                        : "border-primary text-primary hover:bg-primary hover:text-white"
-                      } text-sm`}
-                    aria-label={`Go to page ${page}`}
-                  >
-                    {page}
-                  </Button>
-                )
-              )}
-              <Button
-                onClick={() => handlePageChange(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                className="hover:bg-[#067a46] text-sm disabled:opacity-50"
-                aria-label="Next page"
-              >
-                Next
-              </Button>
-            </div>
-          </div>
         </div>
       </CardContent>
     </Card>

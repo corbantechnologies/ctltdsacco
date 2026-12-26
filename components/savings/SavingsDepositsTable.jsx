@@ -157,10 +157,7 @@ function SavingsDepositsTable({ deposits }) {
   // Pagination logic
   const totalItems = filteredDeposits?.length || 0;
   const totalPages = Math.ceil(totalItems / itemsPerPage);
-  const paginatedDeposits = filteredDeposits?.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
+  const paginatedDeposits = filteredDeposits;
 
   const handlePageChange = (page) => {
     if (page >= 1 && page <= totalPages) {
@@ -193,7 +190,7 @@ function SavingsDepositsTable({ deposits }) {
       {/* Filter Section */}
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle className="text-lg font-semibold text-primary">
+          <CardTitle className="text-base font-semibold text-primary">
             Filter Deposits
           </CardTitle>
         </CardHeader>
@@ -441,45 +438,6 @@ function SavingsDepositsTable({ deposits }) {
         </div>
       )}
 
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="flex items-center justify-between p-4 border-t bg-white border rounded-b mt-4">
-          <div className="text-xs font-semibold text-stone-500 uppercase tracking-widest">
-            Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
-            {Math.min(currentPage * itemsPerPage, totalItems)} of {totalItems}{" "}
-            entries
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              onClick={() => handlePageChange(currentPage - 1)}
-              disabled={currentPage === 1}
-              className="hover:bg-[var(--accent-hover)] text-xs h-8 disabled:opacity-50"
-            >
-              Previous
-            </Button>
-            {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-stone-400 text-xs select-none">...</span> : (
-              <Button
-                key={page}
-                onClick={() => handlePageChange(page)}
-                variant={currentPage === page ? "default" : "outline"}
-                className={`h-8 w-8 text-xs font-semibold ${currentPage === page
-                  ? "bg-primary text-white"
-                  : "border-primary text-primary hover:bg-primary hover:text-white"
-                  }`}
-              >
-                {page}
-              </Button>
-            ))}
-            <Button
-              onClick={() => handlePageChange(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              className="hover:bg-[var(--accent-hover)] text-xs h-8 disabled:opacity-50"
-            >
-              Next
-            </Button>
-          </div>
-        </div>
-      )}
 
       {/* Edit Date Modal */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>

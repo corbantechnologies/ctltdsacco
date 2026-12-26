@@ -162,7 +162,7 @@ function BulkFeePaymentCreate({ onBatchSuccess }) {
         <div className="space-y-6">
             <div className="flex items-center justify-between pb-2">
                 <div>
-                    <h2 className="text-xl font-semibold text-stone-900">Manual Collection Batch</h2>
+                    <h2 className="text-base font-semibold text-stone-900">Manual Collection Batch</h2>
                     <p className="text-sm text-stone-500">Record multiple member fee payments across different categories.</p>
                 </div>
                 <Button 

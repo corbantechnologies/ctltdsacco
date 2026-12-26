@@ -69,7 +69,7 @@ function BulkJournalBatchUpload({ onBatchSuccess }) {
     return (
         <div className="max-w-3xl mx-auto space-y-8 py-4">
             <div className="text-center space-y-2">
-                <h2 className="text-2xl font-semibold text-[var(--accent)]">Bulk Journal Batches (CSV)</h2>
+                <h2 className="text-base font-semibold text-[var(--accent)]">Bulk Journal Batches (CSV)</h2>
                 <p className="text-stone-500 text-sm max-w-lg mx-auto">
                     Import multiple transaction batches at once using a CSV manifest.
                 </p>

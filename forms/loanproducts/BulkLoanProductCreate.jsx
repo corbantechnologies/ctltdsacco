@@ -76,7 +76,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-xl font-semibold text-[var(--accent)]">Batch Setup Loan Products</h2>
+                    <h2 className="text-base font-semibold text-[var(--accent)]">Batch Setup Loan Products</h2>
                     <p className="text-sm text-stone-500">Define interest methods, rates, and automated accounting for new loan types.</p>
                 </div>
                 <Button

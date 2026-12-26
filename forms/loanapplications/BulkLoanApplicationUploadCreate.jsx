@@ -69,7 +69,7 @@ function BulkLoanApplicationUpload({ onBatchSuccess }) {
     return (
         <div className="max-w-xl mx-auto space-y-6 py-4">
             <div className="text-center space-y-3">
-                <h2 className="text-2xl font-semibold text-stone-900 tracking-tight">Bulk Upload Loan Applications</h2>
+                <h2 className="text-base font-semibold text-stone-900 tracking-tight">Bulk Upload Loan Applications</h2>
                 <p className="text-stone-500 text-base max-w-2xl mx-auto">
                     Export the template, fill it with member loan application details, and upload here to onboard multiple loans at once.
                 </p>

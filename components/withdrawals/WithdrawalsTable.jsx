@@ -83,10 +83,7 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
   // Pagination logic
   const totalItems = filteredWithdrawals?.length || 0;
   const totalPages = Math.ceil(totalItems / itemsPerPage);
-  const paginatedWithdrawals = filteredWithdrawals?.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage,
-  );
+  const paginatedWithdrawals = filteredWithdrawals;
 
   const handlePageChange = (page) => {
     if (page >= 1 && page <= totalPages) {
@@ -153,7 +150,7 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
       {/* Filter Section */}
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle className="text-lg font-semibold ">
+          <CardTitle className="text-base font-semibold ">
             Filter Withdrawal Requests
           </CardTitle>
         </CardHeader>
@@ -464,45 +461,6 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
         </Dialog>
       )}
 
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="flex items-center justify-between p-4 border-t">
-          <div className="text-sm text-stone-500">
-            Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
-            {Math.min(currentPage * itemsPerPage, totalItems)} of {totalItems}{" "}
-            entries
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="outline"
-              onClick={() => handlePageChange(currentPage - 1)}
-              disabled={currentPage === 1}
-              className="text-sm disabled:opacity-50"
-            >
-              Previous
-            </Button>
-            {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-stone-400 text-sm select-none">...</span> : (((page) => (
-              <Button
-                key={page}
-                onClick={() => handlePageChange(page)}
-                variant={currentPage === page ? "default" : "outline"}
-                className={`${currentPage === page
-                    ? "bg-[var(--accent)] text-white"
-                    : "border-[var(--accent)]  hover:bg-[var(--accent)] hover:text-white"
-                  } text-sm`}
-              >
-                {page}
-              </Button>
-            ))(page)))}
-            <Button variant="outline"
-              onClick={() => handlePageChange(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              className="text-sm disabled:opacity-50"
-            >
-              Next
-            </Button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

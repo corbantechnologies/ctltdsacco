@@ -47,10 +47,7 @@ function SaccoMembersTable({ members }) {
 
   // Pagination logic
   const totalPages = Math.ceil(filteredMembers.length / itemsPerPage);
-  const paginatedMembers = filteredMembers.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
+  const paginatedMembers = filteredMembers;
 
   const handlePageChange = (page) => {
     if (page >= 1 && page <= totalPages) {
@@ -61,7 +58,7 @@ function SaccoMembersTable({ members }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl ">Members List</CardTitle>
+        <CardTitle className="text-base ">Members List</CardTitle>
       </CardHeader>
       <CardContent>
         {/* Search and Filter Controls */}
@@ -178,47 +175,6 @@ function SaccoMembersTable({ members }) {
               </Table>
             </div>
 
-            {/* Pagination Controls */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
-              <div className="text-sm text-stone-500">
-                Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
-                {Math.min(currentPage * itemsPerPage, filteredMembers.length)}{" "}
-                of {filteredMembers.length} members
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handlePageChange(currentPage - 1)}
-                  disabled={currentPage === 1}
-                >
-                  Previous
-                </Button>
-                {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-stone-400 text-sm select-none">...</span> : (((page) => (
-                    <Button
-                      key={page}
-                      variant={currentPage === page ? "default" : "outline"}
-                      size="sm"
-                      onClick={() => handlePageChange(page)}
-                      className={
-                        currentPage === page
-                          ? "bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]"
-                          : "border-stone-300 text-stone-900 hover:bg-stone-100"
-                      }
-                    >
-                      {page}
-                    </Button>
-                  ))(page)))}
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handlePageChange(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-                >
-                  Next
-                </Button>
-              </div>
-            </div>
           </>
         ) : (
           <p className="text-center text-stone-500">No members found.</p>

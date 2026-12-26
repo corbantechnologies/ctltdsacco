@@ -58,7 +58,7 @@ export default function Modal({
                 {/* Header */}
                 <div className="flex items-center justify-between p-6 border-b bg-white shrink-0">
                     <div className="space-y-1">
-                        <h2 className="text-xl font-semibold text-stone-900 leading-none">
+                        <h2 className="text-base font-semibold text-stone-900 leading-none">
                             {title}
                         </h2>
                         {description && (

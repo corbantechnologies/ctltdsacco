@@ -69,7 +69,7 @@ function BulkSavingDepositUpload({ onBatchSuccess }) {
     return (
         <div className="max-w-3xl mx-auto space-y-8 py-4">
             <div className="text-center space-y-2">
-                <h2 className="text-2xl font-semibold text-emerald-800">Bulk Savings Deposit (CSV)</h2>
+                <h2 className="text-base font-semibold text-emerald-800">Bulk Savings Deposit (CSV)</h2>
                 <p className="text-stone-500 text-sm max-w-lg mx-auto">
                     Record batch deposits for multiple members at once using a CSV file.
                 </p>

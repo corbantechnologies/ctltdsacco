@@ -42,7 +42,7 @@ export default function WhatsAppAlertsCard() {
   return (
     <Card className="shadow-sm">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-xl">
+        <CardTitle className="flex items-center gap-2 text-base">
           <MessageCircle className="h-6 w-6 text-primary" />
           WhatsApp alerts
         </CardTitle>

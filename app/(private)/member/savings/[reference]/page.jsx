@@ -169,10 +169,7 @@ function SavingsDetail() {
   // Pagination
   const totalItems = filteredTransactions.length;
   const totalPages = Math.ceil(totalItems / itemsPerPage) || 1;
-  const paginatedTransactions = filteredTransactions.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
+  const paginatedTransactions = filteredTransactions;
 
   const formatCurrency = (amount) =>
     `KES ${parseFloat(amount || 0).toLocaleString("en-KE", {
@@ -293,7 +290,7 @@ function SavingsDetail() {
         <div className="bg-gradient-to-r from-stone-900 via-stone-800 to-emerald-950 rounded-lg p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border border-stone-700/50">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-xl sm:text-xl font-semibold tracking-tight">
+              <h1 className="text-base font-semibold tracking-tight">
                 {saving.account_type}
               </h1>
               <Badge
@@ -352,24 +349,16 @@ function SavingsDetail() {
         />
 
         {/* Tab Navigation Controls */}
-        <div className="flex border-b border-stone-200 gap-4 sm:gap-6 overflow-x-auto max-w-full whitespace-nowrap">
+        <div className="inline-flex w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-md border border-stone-200 bg-white p-0.5">
           <button
             onClick={() => setActiveTab("overview")}
-            className={`pb-3 text-sm font-semibold transition-all relative ${
-              activeTab === "overview"
-                ? "text-emerald-700 border-b-2 border-emerald-600"
-                : "text-stone-500 hover:text-stone-900"
-            }`}
+            className={`whitespace-nowrap rounded px-3 py-1 text-[13px] transition-colors ${activeTab === "overview" ? "bg-stone-900 font-medium text-white" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}
           >
             Account Details & Rules
           </button>
           <button
             onClick={() => setActiveTab("transactions")}
-            className={`pb-3 text-sm font-semibold transition-all relative ${
-              activeTab === "transactions"
-                ? "text-emerald-700 border-b-2 border-emerald-600"
-                : "text-stone-500 hover:text-stone-900"
-            }`}
+            className={`whitespace-nowrap rounded px-3 py-1 text-[13px] transition-colors ${activeTab === "transactions" ? "bg-stone-900 font-medium text-white" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}
           >
             Transaction History ({filteredTransactions.length})
           </button>
@@ -561,34 +550,6 @@ function SavingsDetail() {
                 </Table>
               </div>
 
-              {/* Pagination controls */}
-              {totalPages > 1 && (
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-stone-100">
-                  <span className="text-xs text-stone-500">
-                    Showing page {currentPage} of {totalPages} ({totalItems} total records)
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                      disabled={currentPage === 1}
-                      className="h-8 text-xs"
-                    >
-                      Previous
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                      disabled={currentPage === totalPages}
-                      className="h-8 text-xs"
-                    >
-                      Next
-                    </Button>
-                  </div>
-                </div>
-              )}
             </CardContent>
           </Card>
         )}

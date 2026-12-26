@@ -107,7 +107,7 @@ export default function GetHelpForm() {
         <div className="relative mx-auto mb-3 h-14 w-14">
           <Image src={SACCO_CONFIG.logoUrl} alt={`${SACCO_CONFIG.name} logo`} fill className="object-contain" />
         </div>
-        <h1 className="text-xl font-semibold text-stone-900">Can&apos;t sign in?</h1>
+        <h1 className="text-base font-semibold text-stone-900">Can&apos;t sign in?</h1>
         <p className="text-sm text-stone-600">
           Tell {SACCO_CONFIG.name} who you are and what is wrong. The office will call or email you to get you back in.
         </p>

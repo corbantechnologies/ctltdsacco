@@ -69,7 +69,7 @@ function BulkFeeTypeUpload({ onBatchSuccess }) {
     return (
         <div className="max-w-3xl mx-auto space-y-8 py-4">
             <div className="text-center space-y-2">
-                <h2 className="text-2xl font-semibold text-[var(--accent)]">Bulk Import Fee Types</h2>
+                <h2 className="text-base font-semibold text-[var(--accent)]">Bulk Import Fee Types</h2>
                 <p className="text-stone-900 text-sm max-w-lg mx-auto">
                     Quickly onboard multiple fee definitions using our CSV template.
                     Ensure your GL account names match exactly.

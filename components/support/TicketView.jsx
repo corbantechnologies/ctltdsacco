@@ -124,7 +124,7 @@ export default function TicketView({ number }) {
       <Link href={SUPPORT_BASE} className="text-sm text-stone-500 hover:underline">&larr; {staff ? "Support desk" : "Support"}</Link>
       <div className="mb-4 mt-1 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <h1 className="break-words text-xl font-semibold text-stone-900">{ticket.subject}</h1>
+          <h1 className="break-words text-base font-semibold text-stone-900">{ticket.subject}</h1>
           <p className="mt-1 text-sm text-stone-600">
             <span className="font-mono text-xs">{ticket.number}</span> · {ticket.category_label} · opened {fullDate(ticket.created_at)}
             {fromLoginPage && " · from the login page"}

@@ -126,10 +126,7 @@ function LoanDetail() {
 
     const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage) || 1;
 
-    const paginatedTransactions = filteredTransactions.slice(
-        (currentPage - 1) * itemsPerPage,
-        currentPage * itemsPerPage
-    );
+    const paginatedTransactions = filteredTransactions;
 
     const formatCurrency = (amount) => `KES ${parseFloat(amount || 0).toFixed(2)}`;
     const formatDate = (dateStr) => dateStr ? format(new Date(dateStr.includes("T") ? dateStr : `${dateStr}T00:00:00`), "MMM dd, yyyy") : "N/A";
@@ -166,7 +163,7 @@ function LoanDetail() {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <div className="flex items-center gap-3 mb-1">
-                            <h1 className="text-xl font-semibold text-stone-900">{/loan$/i.test(String(loan.product || "").trim()) ? loan.product : `${loan.product} Loan`}</h1>
+                            <h1 className="text-base font-semibold text-stone-900">{/loan$/i.test(String(loan.product || "").trim()) ? loan.product : `${loan.product} Loan`}</h1>
                             <Badge
                                 variant={loan.status === 'Active' ? 'default' : 'secondary'}
                                 className={loan.status === 'Active' ? 'bg-[var(--primary)] text-white' : ''}
@@ -188,15 +185,12 @@ function LoanDetail() {
                 </div>
 
                 {/* Tabs */}
-                <div className="flex space-x-1 rounded bg-stone-200 p-1 w-fit max-w-full overflow-x-auto">
+                <div className="inline-flex w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-md border border-stone-200 bg-white p-0.5">
                     {['overview', 'schedule', 'transactions'].map((tab) => (
                         <button
                             key={tab}
                             onClick={() => setActiveTab(tab)}
-                            className={`px-4 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-medium rounded transition-all whitespace-nowrap ${activeTab === tab
-                                ? 'bg-white text-[var(--primary)] shadow'
-                                : 'text-stone-600 hover:bg-white/70'
-                                }`}
+                            className={`whitespace-nowrap rounded px-3 py-1 text-[13px] transition-colors ${activeTab === tab ? "bg-stone-900 font-medium text-white" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}
                         >
                             {tab.charAt(0).toUpperCase() + tab.slice(1)}
                         </button>
@@ -309,7 +303,7 @@ function LoanDetail() {
                             {/* Payoff Quote */}
                             <Card className="lg:col-span-5 border-green-200 bg-green-50/30">
                                 <CardHeader className="bg-green-100/60">
-                                    <CardTitle className="text-lg flex items-center gap-2 text-green-800">
+                                    <CardTitle className="text-base flex items-center gap-2 text-green-800">
                                         <Banknote className="h-5 w-5" /> Payoff Quote
                                     </CardTitle>
                                 </CardHeader>
@@ -503,34 +497,6 @@ function LoanDetail() {
                                     </Table>
                                 </div>
 
-                                {/* Pagination controls */}
-                                {totalPages > 1 && (
-                                    <div className="flex items-center justify-between mt-4 pt-4 border-t border-stone-100">
-                                        <span className="text-xs text-stone-500">
-                                            Showing page {currentPage} of {totalPages} ({filteredTransactions.length} total records)
-                                        </span>
-                                        <div className="flex items-center gap-2">
-                                            <Button
-                                                variant="outline"
-                                                size="sm"
-                                                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                                                disabled={currentPage === 1}
-                                                className="h-8 text-xs"
-                                            >
-                                                Previous
-                                            </Button>
-                                            <Button
-                                                variant="outline"
-                                                size="sm"
-                                                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                                                disabled={currentPage === totalPages}
-                                                className="h-8 text-xs"
-                                            >
-                                                Next
-                                            </Button>
-                                        </div>
-                                    </div>
-                                )}
                             </CardContent>
                         </Card>
                     )}

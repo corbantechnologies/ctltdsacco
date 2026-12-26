@@ -1,4 +1,5 @@
 "use client";
+import { TableBody } from "@/components/ui/table";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -53,7 +54,7 @@ export default function TicketList() {
     <div className="w-full">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <h1 className="text-xl font-semibold text-stone-900">{staff ? "Support desk" : "Support"}</h1>
+          <h1 className="text-base font-semibold text-stone-900">{staff ? "Support desk" : "Support"}</h1>
           <p className="mt-1 max-w-2xl text-sm text-stone-600">
             {staff
               ? "Issues members log in the member portal, and requests from people who can't sign in. Reply here; they get your reply by email too."
@@ -117,42 +118,42 @@ export default function TicketList() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm [&_td:not(:first-child)]:border-l [&_td]:border-stone-100 [&_th:not(:first-child)]:border-l [&_th]:border-stone-200">
-              <thead className="border-b border-stone-200 bg-stone-50 text-xs uppercase tracking-wide text-stone-500">
+              <thead className="border-b border-stone-200 bg-stone-50 text-xs tracking-wide text-stone-500">
                 <tr>
-                  <th className="whitespace-nowrap px-4 py-2.5 font-medium">Ticket</th>
-                  <th className="px-4 py-2.5 font-medium">Subject</th>
-                  {staff && <th className="whitespace-nowrap px-4 py-2.5 font-medium">From</th>}
-                  <th className="whitespace-nowrap px-4 py-2.5 font-medium">Topic</th>
-                  <th className="whitespace-nowrap px-4 py-2.5 font-medium">Status</th>
-                  {staff && <th className="whitespace-nowrap px-4 py-2.5 font-medium">Priority</th>}
-                  {staff && <th className="whitespace-nowrap px-4 py-2.5 font-medium">Handled by</th>}
-                  <th className="whitespace-nowrap px-4 py-2.5 font-medium">Last update</th>
+                  <th className="whitespace-nowrap px-3 py-1.5 font-medium">Ticket</th>
+                  <th className="px-3 py-1.5 font-medium">Subject</th>
+                  {staff && <th className="whitespace-nowrap px-3 py-1.5 font-medium">From</th>}
+                  <th className="whitespace-nowrap px-3 py-1.5 font-medium">Topic</th>
+                  <th className="whitespace-nowrap px-3 py-1.5 font-medium">Status</th>
+                  {staff && <th className="whitespace-nowrap px-3 py-1.5 font-medium">Priority</th>}
+                  {staff && <th className="whitespace-nowrap px-3 py-1.5 font-medium">Handled by</th>}
+                  <th className="whitespace-nowrap px-3 py-1.5 font-medium">Last update</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <TableBody className="divide-y divide-stone-100">
                 {tickets.map((t) => (
                   <tr key={t.id} className="cursor-pointer hover:bg-stone-50" onClick={() => router.push(`${SUPPORT_BASE}/${t.number}`)}>
-                    <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">
+                    <td className="whitespace-nowrap px-3 py-1.5 font-mono text-xs">
                       <Link href={`${SUPPORT_BASE}/${t.number}`} className="text-stone-900 hover:underline">{t.number}</Link>
                     </td>
-                    <td className="min-w-[16rem] px-4 py-3 text-stone-900">
+                    <td className="min-w-[16rem] px-3 py-1.5 text-stone-900">
                       {t.subject}
                       {staff && t.source === "login_page" && <span className="ml-2 align-middle"><LoginPagePill /></span>}
                     </td>
                     {staff && (
-                      <td className="whitespace-nowrap px-4 py-3">
+                      <td className="whitespace-nowrap px-3 py-1.5">
                         <span className="text-stone-900">{t.raised_by_name}</span>
                         <span className="block text-xs text-stone-500">{t.raised_by_member_no}{t.portal && t.portal !== "member" ? ` · ${t.portal}` : ""}</span>
                       </td>
                     )}
-                    <td className="whitespace-nowrap px-4 py-3 text-stone-600">{t.category_label}</td>
-                    <td className="whitespace-nowrap px-4 py-3"><StatusBadge ticket={t} member={!staff} /></td>
-                    {staff && <td className="whitespace-nowrap px-4 py-3"><PriorityBadge ticket={t} /></td>}
-                    {staff && <td className="whitespace-nowrap px-4 py-3 text-stone-600">{t.assigned_to_name || <span className="text-stone-400">No one yet</span>}</td>}
-                    <td className="whitespace-nowrap px-4 py-3 text-stone-600" title={t.last_activity_at}>{timeAgo(t.last_activity_at)}</td>
+                    <td className="whitespace-nowrap px-3 py-1.5 text-stone-600">{t.category_label}</td>
+                    <td className="whitespace-nowrap px-3 py-1.5"><StatusBadge ticket={t} member={!staff} /></td>
+                    {staff && <td className="whitespace-nowrap px-3 py-1.5"><PriorityBadge ticket={t} /></td>}
+                    {staff && <td className="whitespace-nowrap px-3 py-1.5 text-stone-600">{t.assigned_to_name || <span className="text-stone-400">No one yet</span>}</td>}
+                    <td className="whitespace-nowrap px-3 py-1.5 text-stone-600" title={t.last_activity_at}>{timeAgo(t.last_activity_at)}</td>
                   </tr>
                 ))}
-              </tbody>
+              </TableBody>
             </table>
           </div>
         )}
